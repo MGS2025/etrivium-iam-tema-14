@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tema 14 v1.0 — ETRIVIUM IAM</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#0055a0;--azul-dark:#003d73;--azul-deep:#002a52;--azul-light:#e8f0f8;--azul-05:rgba(0,85,160,.05);--azul-10:rgba(0,85,160,.10);--verde:#2d8659;--verde-bg:#e8f5ee;--rojo:#d13c3c;--rojo-bg:#fbeeed;--amber:#e89822;--amber-bg:#fdf4e4;--g100:#f5f7fa;--g200:#e8ecf0;--g300:#d1d7df;--g600:#4a5568;--g800:#2d3748;--font:'DM Sans',-apple-system,system-ui,sans-serif;--rad:8px;--sh:0 1px 3px rgba(0,0,0,.08);--shl:0 4px 16px rgba(0,0,0,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);color:var(--g800);background:var(--g100);line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:960px;margin:0 auto;padding:24px 20px 80px}
+.tabs{position:sticky;top:0;z-index:10;background:var(--g100);display:flex;flex-wrap:wrap;gap:6px;padding:12px 0;border-bottom:2px solid var(--azul-10);margin-bottom:24px}
+.tab-btn{border:1px solid var(--g300);background:#fff;color:var(--g600);padding:8px 14px;border-radius:6px;font:600 13px var(--font);cursor:pointer}
+.tab-btn:hover{border-color:var(--azul)}
+.tab-btn.active{background:var(--azul);color:#fff;border-color:var(--azul)}
+.tab-btn .version-badge{background:var(--azul);color:#fff;border-radius:10px;padding:1px 7px;font-size:11px;margin-left:6px}
+.tab-content{display:none}
+.tab-content.active{display:block;animation:f .2s ease}
+@keyframes f{from{opacity:0}to{opacity:1}}
+h1{font-size:26px;color:var(--azul-dark);margin-bottom:10px;line-height:1.25}
+h2{font-size:20px;color:var(--azul-dark);font-weight:700;margin:26px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--azul-10)}
+h3{font-size:16px;color:var(--azul);font-weight:600;margin:18px 0 8px}
+h4{font-size:14px;color:var(--azul-dark);font-weight:600;margin:14px 0 6px}
+p{margin:8px 0}
+ul,ol{margin:8px 0 12px 22px}li{margin:4px 0}
+hr{border:0;border-top:1px solid var(--g200);margin:18px 0}
+code{background:var(--g200);padding:1px 6px;border-radius:3px;font-family:'SF Mono',Menlo,monospace;font-size:.88em;color:var(--azul-dark)}
+pre{background:#0d1b2a;color:#e7ecf2;padding:14px 16px;border-radius:var(--rad);overflow-x:auto;margin:12px 0}
+pre code{background:none;color:inherit;padding:0;font-size:13px;line-height:1.5}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;border-radius:var(--rad);overflow:hidden;box-shadow:var(--sh);font-size:14px}
+th{background:var(--azul);color:#fff;padding:10px 12px;text-align:left;font-weight:600;font-size:13px}
+td{padding:9px 12px;border-top:1px solid var(--g200);vertical-align:top}
+tr:nth-child(even) td{background:var(--azul-05)}
+.callout{border-left:4px solid var(--azul);background:var(--azul-light);padding:12px 16px;border-radius:4px;margin:14px 0}
+.callout .kicker{display:inline-block;font:700 11px var(--font);letter-spacing:.6px;text-transform:uppercase;color:var(--azul-dark);margin-right:8px}
+.callout.dato{border-left-color:var(--amber);background:var(--amber-bg)}.callout.dato .kicker{color:var(--amber)}
+.callout.ejercicio{border-left-color:var(--verde);background:var(--verde-bg)}.callout.ejercicio .kicker{color:var(--verde)}
+.callout.ayto{border-left-color:var(--azul);background:var(--azul-light)}
+.callout.ref{border-left-color:var(--g600);background:var(--g100)}.callout.ref .kicker{color:var(--g600)}
+svg{max-width:100%;height:auto;display:block;margin:14px auto;background:#fff;border:1px solid var(--g200);border-radius:var(--rad);padding:8px}
+.hero{background:linear-gradient(135deg,var(--azul-deep),var(--azul));color:#fff;padding:30px 28px;border-radius:var(--rad);margin-bottom:22px;box-shadow:var(--shl);position:relative}
+.hero h1{color:#fff}
+.hero .vbadge{position:absolute;top:18px;right:22px;background:var(--amber);color:#fff;padding:6px 12px;border-radius:6px;font:700 13px var(--font);letter-spacing:1px}
+.hero .sub{opacity:.92;font-size:14px;margin-top:6px}
+.hero .banner{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.22);font-size:13px;opacity:.92}
+/* TEST */
+.test-bar{position:sticky;top:64px;z-index:5;background:#fff;border:1px solid var(--g200);border-radius:var(--rad);padding:12px 16px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;box-shadow:var(--sh);margin-bottom:18px}
+.test-bar .kpi{font-size:13px;color:var(--g600)}
+.test-bar .kpi b{font-size:18px;color:var(--azul-dark);display:block}
+.test-bar button{border:0;border-radius:6px;padding:8px 14px;font:600 13px var(--font);cursor:pointer}
+.btn-c{background:var(--verde);color:#fff}.btn-r{background:var(--g200);color:var(--g800)}
+.question{background:#fff;border:1px solid var(--g200);border-radius:var(--rad);padding:16px 18px;margin-bottom:14px;box-shadow:var(--sh)}
+.q-num{font:700 12px var(--font);color:var(--azul);letter-spacing:.5px;margin-bottom:6px}
+.q-text{font-weight:600;margin-bottom:10px}
+.q-opt{display:flex;gap:10px;align-items:center;border:1px solid var(--g200);border-radius:6px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.q-opt:hover{border-color:var(--azul)}
+.q-opt.selected{border-color:var(--azul);background:var(--azul-05)}
+.q-opt.correct{border-color:var(--verde);background:var(--verde-bg)}
+.q-opt.wrong{border-color:var(--rojo);background:var(--rojo-bg)}
+.q-letter{width:26px;height:26px;flex:0 0 26px;border-radius:50%;background:var(--azul);color:#fff;display:flex;align-items:center;justify-content:center;font:700 13px var(--font)}
+.q-answer{display:none;margin-top:10px;padding:12px 14px;background:var(--verde-bg);border-left:4px solid var(--verde);border-radius:4px;font-size:14px}
+.q-answer.show{display:block}
+.q-ref{font-size:12px;color:var(--g600);margin-top:6px}
+.footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--g300);font-size:12px;color:var(--g600);text-align:center}
+@media(max-width:640px){.tabs{top:0}.test-bar{top:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="tabs"><button class="tab-btn active" data-tab="inicio">Inicio <span class='version-badge'>v1.0</span></button><button class="tab-btn" data-tab="contenido">Contenido</button><button class="tab-btn" data-tab="diagramas">Diagramas</button><button class="tab-btn" data-tab="test">Test</button><button class="tab-btn" data-tab="casos">Casos</button><button class="tab-btn" data-tab="validacion">Validación</button><button class="tab-btn" data-tab="fuentes">Fuentes</button></nav>
+<section id="tab-inicio" class="tab-content active"><div class="hero">
+  <span class="vbadge">v1.0</span>
+  <h1>Tema 14 — Los sistemas operativos</h1>
+  <div class="sub">Características y elementos constitutivos · Sistemas Windows · Unix y Linux · Dispositivos móviles</div>
+  <div class="banner"><strong>Parte II — Técnico · C1 Ayuntamiento de Madrid</strong> · Piloto v1.0 · 2026-06-11 · Pendiente de validación</div>
+</div>
+<h2>Qué incluye este tema</h2>
+<table><thead><tr><th>Entregable</th><th>Cantidad</th></tr></thead><tbody>
+<tr><td>Contenido teórico</td><td>5 secciones · ~6.100 palabras</td></tr>
+<tr><td>Diagramas SVG inline</td><td>12 diagramas autosuficientes</td></tr>
+<tr><td>Banco de preguntas tipo test</td><td>60 preguntas A/B/C con corrección y penalización 1/3</td></tr>
+<tr><td>Casos prácticos Ayto Madrid</td><td>3 casos (puestos Windows, servidor Linux, móviles)</td></tr>
+<tr><td>Fuentes Tier 1</td><td>22 referencias canónicas</td></tr>
+</tbody></table>
+<div class="callout ref"><span class="kicker">Cómo estudiar</span>Lee el <strong>Contenido</strong>, apóyate en los <strong>Diagramas</strong>, autoevalúate en el <strong>Test</strong> y practica con los <strong>Casos</strong>. Las cajas naranjas (DATO CLAVE) marcan lo más memorizable.</div>
+</section><section id="tab-contenido" class="tab-content"><hr>
+<h2>Convenciones del documento</h2>
+<p>Este tema incluye cuatro tipos de <strong>cajas callout</strong> para facilitar el estudio:</p>
+<div class="callout dato"><span class="kicker">DATO CLAVE EXAMEN</span>Información de alta densidad memorística, con alta probabilidad de aparecer en el test oficial.</div>
+<div class="callout ejercicio"><span class="kicker">EJERCICIO RESUELTO</span>Problema + solución paso a paso (planificación, memoria, comandos).</div>
+<div class="callout ayto"><span class="kicker">EJEMPLO AYTO MADRID</span>Aplicación real de la teoría al entorno municipal (parque informático, sede electrónica, puestos de usuario, servidores).</div>
+<div class="callout ref"><span class="kicker">REFERENCIA CRUZADA</span>Enlace conceptual a otros temas del temario oficial.</div>
+<p>Los comandos y términos técnicos se mantienen en su nomenclatura original (kernel, shell, syscall, PowerShell…). Las fuentes se referencian con etiquetas breves tipo <code>[SILBERSCHATZ-OS, cap. 3]</code> — el registro completo está en <code>tema-14-fuentes.md</code>.</p>
+<hr>
+<h2>1. Concepto y características del sistema operativo</h2>
+<h3>1.1. Definición y funciones</h3>
+<p>Un <strong>sistema operativo (SO)</strong> es el conjunto de programas que <strong>gestiona los recursos del hardware</strong> y ofrece a las aplicaciones y a los usuarios una <strong>interfaz</strong> cómoda y segura para utilizarlos. Es la capa de software situada entre el hardware y las aplicaciones, y el primer programa que toma el control tras el arranque. [SILBERSCHATZ-OS, cap. 1]</p>
+<p>Se describe desde dos puntos de vista complementarios [TANENBAUM-MOS, cap. 1]:</p>
+<ul><li><strong>Máquina extendida (vista descendente)</strong>: el SO oculta la complejidad del hardware y ofrece una "máquina virtual" más sencilla de programar. El programador escribe "abrir fichero", y no maneja sectores, cabezales ni controladores de disco.</li><li><strong>Gestor de recursos (vista ascendente)</strong>: el SO administra y reparte de forma ordenada los recursos (CPU, memoria, dispositivos) entre los procesos que compiten por ellos, evitando conflictos y garantizando un uso eficiente y justo.</li></ul>
+<p>Funciones principales del SO:</p>
+<ul><li><strong>Gestión de procesos</strong> (CPU): crear, planificar, sincronizar y terminar procesos.</li><li><strong>Gestión de memoria</strong>: asignar, proteger y liberar la memoria de cada proceso.</li><li><strong>Gestión de entrada/salida</strong>: controlar los dispositivos a través de los <em>drivers</em>.</li><li><strong>Gestión de ficheros</strong>: organizar la información persistente en disco (ver Tema 13).</li><li><strong>Seguridad y protección</strong>: autenticar a los usuarios y controlar el acceso a los recursos.</li><li><strong>Interfaz de usuario</strong>: ofrecer una línea de comandos (CLI) o un entorno gráfico (GUI).</li><li><strong>Gestión de la comunicación y la red</strong>: ofrecer servicios de red y comunicación entre procesos.</li></ul>
+<div class="callout dato"><span class="kicker">DATO CLAVE EXAMEN</span>El SO es <strong>máquina extendida</strong> (oculta el hardware, lo hace fácil de usar) y <strong>gestor de recursos</strong> (reparte CPU, memoria y dispositivos). Se sitúa entre las aplicaciones y el hardware.</div>
+<p><strong>Modo núcleo y modo usuario.</strong> El procesador distingue dos niveles de privilegio. En <strong>modo núcleo (kernel)</strong> se ejecuta el SO con acceso total al hardware y a todas las instrucciones. En <strong>modo usuario</strong>, restringido, se ejecutan las aplicaciones, que no pueden ejecutar instrucciones privilegiadas ni acceder directamente al hardware. Cuando una aplicación necesita un servicio del SO (leer un fichero, reservar memoria, crear un proceso) realiza una <strong>llamada al sistema (system call o syscall)</strong>, que provoca un cambio <strong>controlado</strong> a modo núcleo a través de una interrupción software (trap). Al terminar el servicio, el control vuelve a modo usuario. [STALLINGS-OS]</p>
+<p>Este aislamiento es la base de la <strong>protección</strong>: una aplicación defectuosa o maliciosa no puede acceder directamente al hardware ni a la memoria de otro proceso ni del propio núcleo. El conjunto de syscalls forma la <strong>API del sistema</strong> (en POSIX: <code>open</code>, <code>read</code>, <code>write</code>, <code>fork</code>, <code>exec</code>…; en Windows, la Win32/Native API).</p>
+<div class="callout dato"><span class="kicker">DATO CLAVE EXAMEN</span>La <strong>llamada al sistema (syscall)</strong> es el único mecanismo por el que una aplicación (modo usuario) solicita un servicio al núcleo (modo núcleo). El cambio de modo lo provoca un <em>trap</em> (interrupción software), no la propia aplicación directamente.</div>
+<div class="callout ref"><span class="kicker">REFERENCIA CRUZADA</span>El modo de funcionamiento del procesador, los niveles de privilegio y los registros que los soportan se tratan en el Tema 11 (Arquitectura de ordenadores; componentes internos). La administración y el mantenimiento del SO ya instalado, en el Tema 27.</div>
+<h3>1.2. Características</h3>
+<ul><li><strong>Multitarea (multiprogramación)</strong>: el SO mantiene varios procesos en memoria y alterna la CPU entre ellos, dando la sensación de simultaneidad incluso con una sola CPU. Puede ser <strong>cooperativa</strong> (cada proceso cede la CPU voluntariamente; un proceso colgado bloquea el sistema) o <strong>apropiativa/preemptiva</strong> (el SO retira la CPU mediante interrupciones del reloj; es la habitual en los SO modernos).</li><li><strong>Multiusuario</strong>: varios usuarios pueden trabajar a la vez (en sistemas servidor o de tiempo compartido), con sus permisos, ficheros y recursos separados y protegidos entre sí.</li><li><strong>Multiproceso (multiprocesamiento)</strong>: el SO aprovecha <strong>varias CPU o núcleos físicos</strong> para ejecutar procesos realmente <strong>en paralelo</strong> (SMP, multiprocesamiento simétrico).</li><li><strong>Multihilo (multithreading)</strong>: un mismo proceso ejecuta varios <strong>hilos</strong> concurrentes que comparten su memoria, lo que permite, por ejemplo, que una aplicación responda a la interfaz mientras calcula en segundo plano.</li></ul>
+<div class="callout dato"><span class="kicker">DATO CLAVE EXAMEN</span>No confundir: <strong>multitarea</strong> (varios procesos alternándose, aunque haya 1 sola CPU), <strong>multiproceso</strong> (varias CPU/núcleos físicos ejecutando en paralelo) y <strong>multihilo</strong> (varios hilos dentro de un mismo proceso compartiendo memoria). <strong>Apropiativa</strong> = el SO retira la CPU; <strong>cooperativa</strong> = el proceso la cede.</div>
+<h3>1.3. Arquitecturas del sistema operativo</h3>
+<p>La organización interna del núcleo admite varios modelos [TANENBAUM-MOS, cap. 1][SILBERSCHATZ-OS, cap. 2]:</p>
+<ul><li><strong>Monolítica</strong>: todo el SO (gestión de procesos, memoria, ficheros, drivers) se ejecuta en modo núcleo como un único gran programa con llamadas internas directas. Es <strong>rápido</strong>, pero difícil de mantener y poco robusto: un fallo en un driver puede caer todo el sistema. <strong>Linux</strong> es monolítico, aunque <strong>modular</strong> (carga y descarga módulos en caliente).</li><li><strong>Microkernel (micronúcleo)</strong>: el núcleo se reduce al mínimo imprescindible (planificación de CPU, gestión básica de memoria y comunicación entre procesos); el resto de servicios (ficheros, drivers, pila de red) se ejecutan en <strong>modo usuario</strong> como procesos independientes que se comunican por <strong>paso de mensajes</strong>. Más <strong>robusto y seguro</strong> (un servicio que falle no tumba el núcleo y puede reiniciarse), pero con más <strong>sobrecarga</strong> por la mensajería. Ejemplos: <strong>MINIX</strong>, <strong>QNX</strong>.</li><li><strong>Híbrida</strong>: combina un núcleo amplio (por rendimiento) con cierta modularidad y servicios en espacio de usuario. <strong>Windows NT</strong> y <strong>macOS (XNU)</strong> son híbridos.</li><li><strong>Por capas</strong>: el SO se estructura en niveles, cada uno apoyado solo en el inferior (modelo clásico THE de Dijkstra). Facilita el diseño, pero la rigidez de las capas penaliza el rendimiento.</li><li><strong>Exokernel / máquinas virtuales</strong>: enfoques que exponen el hardware de forma más directa o que ejecutan varios SO sobre un <strong>hipervisor</strong> (base de la virtualización).</li></ul>
+<div class="callout dato"><span class="kicker">DATO CLAVE EXAMEN</span><strong>Monolítico</strong> (todo en el núcleo: Linux) vs <strong>microkernel</strong> (núcleo mínimo, servicios en modo usuario por mensajes: MINIX, QNX) vs <strong>híbrido</strong> (Windows NT, macOS). El microkernel es más robusto/seguro pero más lento por el paso de mensajes; el monolítico es más rápido pero menos aislado.</div>
+<h3>1.4. Tipologías de sistemas operativos</h3>
+<p>Según el tipo de procesamiento y uso [STALLINGS-OS]:</p>
+<ul><li><strong>Por lotes (batch)</strong>: ejecutan trabajos en serie sin interacción del usuario (históricos, procesos masivos).</li><li><strong>De tiempo compartido (multiusuario interactivo)</strong>: reparten la CPU entre usuarios interactivos mediante turnos cortos.</li><li><strong>De tiempo real (RTOS)</strong>: garantizan tiempos de respuesta <strong>acotados</strong>. <strong>Estrictos (hard)</strong>: el incumplimiento es crítico (control industrial, aviónica, frenado ABS). <strong>Flexibles (soft)</strong>: toleran pequeños retrasos (multimedia, streaming).</li><li><strong>Distribuidos</strong>: gestionan un conjunto de máquinas en red como si fueran un único sistema.</li><li><strong>Empotrados (embedded)</strong>: integrados en dispositivos específicos (routers, electrodomésticos, dispositivos IoT, automóviles), con recursos muy limitados.</li></ul>
+<h3>1.5. Generaciones y evolución</h3>
+<ul><li><strong>1.ª generación (1945-1955)</strong>: sin SO; programación directa en lenguaje máquina mediante paneles y tarjetas perforadas.</li><li><strong>2.ª generación (1955-1965)</strong>: sistemas <strong>por lotes</strong> con monitores residentes que encadenaban trabajos.</li><li><strong>3.ª generación (1965-1980)</strong>: <strong>multiprogramación</strong> y <strong>tiempo compartido</strong> (CTSS, MULTICS). Nace <strong>UNIX</strong> (1969, Thompson y Ritchie en Bell Labs).</li><li><strong>4.ª generación (1980-…)</strong>: ordenadores personales; SO con <strong>interfaz gráfica</strong> (MS-DOS 1981, Apple Macintosh 1984, Windows). Aparece <strong>Linux</strong> (1991, Linus Torvalds).</li><li><strong>Actualidad</strong>: SO <strong>móviles</strong> (iOS 2007, Android 2008), <strong>virtualización</strong>, <strong>contenedores</strong> (Docker, Kubernetes) y <strong>computación en la nube</strong>.</li></ul>
+<div class="callout ref"><span class="kicker">REFERENCIA CRUZADA</span>La virtualización de sistemas y de puestos de usuario se desarrolla en el Tema 28; los paradigmas de computación distribuida y los servicios en la nube (IaaS/PaaS/SaaS), en el Tema 31.</div>
+<hr>
+<h2>2. Componentes y elementos constitutivos</h2>
+<h3>2.1. Gestor de procesos</h3>
+<p>Un <strong>proceso</strong> es un <strong>programa en ejecución</strong>, con su propio espacio de memoria (código, datos, pila y montículo), sus registros y su estado. El SO representa cada proceso mediante un <strong>PCB (Process Control Block / Bloque de Control de Proceso)</strong>, una estructura que guarda su identificador (PID), su estado, el contenido de sus registros, la información de planificación, de memoria y de los ficheros abiertos. [SILBERSCHATZ-OS, cap. 3]</p>
+<p>Un <strong>hilo (thread)</strong> es un flujo de ejecución <strong>dentro</strong> de un proceso. Los hilos de un mismo proceso <strong>comparten</strong> su memoria y recursos, pero cada uno tiene su <strong>propia pila y su contador de programa</strong>. Crear un hilo es mucho más ligero que crear un proceso, y la comunicación entre hilos es inmediata (memoria compartida).</p>
+<div class="callout dato"><span class="kicker">DATO CLAVE EXAMEN</span><strong>Proceso</strong> = programa en ejecución con espacio de memoria propio y aislado, descrito por su <strong>PCB</strong>. <strong>Hilo</strong> = flujo dentro de un proceso que comparte su memoria. Crear/cambiar un hilo es más barato que crear/cambiar un proceso.</div>
+<p><strong>Estados de un proceso</strong> [SILBERSCHATZ-OS, cap. 3]:</p>
+<ul><li><strong>Nuevo</strong>: se está creando.</li><li><strong>Listo (ready)</strong>: preparado, esperando en la cola que el planificador le asigne la CPU.</li><li><strong>En ejecución (running)</strong>: usando la CPU (solo uno por núcleo a la vez).</li><li><strong>Bloqueado/En espera (waiting)</strong>: esperando un evento (fin de una E/S, un recurso, una señal).</li><li><strong>Terminado (terminated)</strong>: ha finalizado.</li></ul>
+<p>Transiciones clave: el planificador despacha un proceso de <em>listo</em> a <em>en ejecución</em>; una interrupción de reloj lo expulsa de <em>en ejecución</em> a <em>listo</em>; una solicitud de E/S lo pasa a <em>bloqueado</em>; al completarse la E/S vuelve a <em>listo</em>. El <strong>cambio de contexto (context switch)</strong> —guardar el PCB del proceso saliente y cargar el del entrante— tiene un coste que conviene minimizar.</p>
+<p><strong>Planificación de la CPU (scheduling).</strong> El <strong>planificador (scheduler)</strong> decide qué proceso de la cola de listos usa la CPU; el <strong>despachador (dispatcher)</strong> realiza el cambio de contexto. Algoritmos clásicos [SILBERSCHATZ-OS, cap. 5]:</p>
+<ul><li><strong>FCFS (First Come First Served)</strong>: por orden de llegada (no apropiativo). Simple, pero penaliza a los procesos cortos que llegan tras uno largo (<strong>efecto convoy</strong>).</li><li><strong>SJF (Shortest Job First)</strong>: primero el trabajo de <strong>ráfaga más corta</strong>. Óptimo en tiempo de espera medio, pero requiere estimar la duración; su versión apropiativa es <strong>SRTF</strong>.</li><li><strong>Round-Robin (turno rotatorio)</strong>: cada proceso recibe un <strong>quantum</strong> de tiempo fijo; al agotarlo, pasa al final de la cola de listos. Es la base del <strong>tiempo compartido</strong>. Un quantum muy pequeño dispara los cambios de contexto; uno muy grande lo acerca a FCFS.</li><li><strong>Por prioridades</strong>: se ejecuta el de mayor prioridad. Riesgo de <strong>inanición (starvation)</strong> de los de baja prioridad, mitigado con <strong>envejecimiento (aging)</strong> (subir la prioridad con el tiempo de espera).</li><li><strong>Colas multinivel con realimentación</strong>: varias colas con distinta prioridad y quantum; los procesos migran entre colas según su comportamiento. Es el modelo de los SO reales.</li></ul>
+<div class="callout ejercicio"><span class="kicker">EJERCICIO RESUELTO</span>Round-Robin con quantum = 4 y tres procesos que llegan a la vez con ráfagas P1=8, P2=4, P3=9: el reparto es P1(4) → P2(4) → P3(4) → P1(4) → P3(4) → P3(1). P2 termina en t=8, P1 en t=16, P3 en t=21. Ningún proceso monopoliza la CPU: ese es el objetivo del turno rotatorio frente a FCFS.</div>
+<p><strong>Comparativa de algoritmos de planificación:</strong></p>
+<table><thead><tr><th>Algoritmo</th><th>Apropiativo</th><th>Criterio</th><th>Ventaja</th><th>Inconveniente</th></tr></thead><tbody><tr><td>FCFS</td><td>No</td><td>Orden de llegada</td><td>Simple, justo</td><td>Efecto convoy</td></tr><tr><td>SJF / SRTF</td><td>No / Sí</td><td>Ráfaga más corta</td><td>Mínimo tiempo de espera medio</td><td>Hay que estimar la ráfaga; inanición de los largos</td></tr><tr><td>Round-Robin</td><td>Sí</td><td>Quantum por turnos</td><td>Buen tiempo de respuesta interactivo</td><td>Muchos cambios de contexto si el quantum es bajo</td></tr><tr><td>Prioridades</td><td>Sí/No</td><td>Prioridad</td><td>Atiende lo urgente</td><td>Inanición (mitigada con aging)</td></tr><tr><td>Multinivel realimentada</td><td>Sí</td><td>Varias colas</td><td>Se adapta al comportamiento</td><td>Compleja de afinar</td></tr></tbody></table>
+<p>Conviene distinguir <strong>tres niveles de planificador</strong>: el <strong>planificador a largo plazo</strong> (admisión de trabajos al sistema), el <strong>de medio plazo</strong> (suspende/reanuda procesos intercambiándolos a disco, <em>swapping</em>) y el <strong>de corto plazo</strong> (el <em>dispatcher</em>, que elige el proceso de la cola de listos en cada turno; es el que ejecutan los algoritmos anteriores). Métricas que se buscan optimizar: <strong>uso de CPU</strong>, <strong>productividad (throughput)</strong>, <strong>tiempo de retorno</strong>, <strong>tiempo de espera</strong> y <strong>tiempo de respuesta</strong>.</p>
+<p><strong>Concurrencia y sincronización.</strong> Cuando varios procesos o hilos acceden simultáneamente a recursos compartidos pueden producirse <strong>condiciones de carrera</strong> (el resultado depende del orden de ejecución). El SO ofrece mecanismos de sincronización para proteger las <strong>secciones críticas</strong>: <strong>semáforos</strong> (contadores con operaciones <code>wait</code>/<code>signal</code>), <strong>mutex</strong> (exclusión mutua binaria), <strong>monitores</strong> y <strong>variables de condición</strong>. Problemas clásicos: productor-consumidor, lectores-escritores y la cena de los filósofos. [SILBERSCHATZ-OS, cap. 6]</p>
+<p><strong>Interbloqueo (deadlock).</strong> Situación en la que un conjunto de procesos queda bloqueado <strong>indefinidamente</strong>, cada uno esperando un recurso que retiene otro del conjunto. Requiere las <strong>cuatro condiciones de Coffman</strong> simultáneamente: <strong>exclusión mutua</strong>, <strong>retención y espera</strong> (hold and wait), <strong>no apropiación</strong> y <strong>espera circular</strong>. Estrategias: <strong>prevención</strong> (negar alguna condición), <strong>evitación</strong> (algoritmo del banquero de Dijkstra, que solo concede recursos si el estado resultante es seguro), <strong>detección y recuperación</strong>, o <strong>ignorarlo</strong> (algoritmo del avestruz) y reiniciar, opción habitual en SO de propósito general. [TANENBAUM-MOS, cap. 6]</p>
+<div class="callout dato"><span class="kicker">DATO CLAVE EXAMEN</span>Las <strong>4 condiciones de Coffman</strong> del interbloqueo: exclusión mutua, retención y espera, no apropiación y espera circular. <strong>Romper cualquiera</strong> de ellas evita el deadlock. El <strong>algoritmo del banquero</strong> (Dijkstra) es de <strong>evitación</strong>. No confundir interbloqueo (deadlock) con inanición (starvation, esperar indefinidamente por baja prioridad).</div>
+<h3>2.2. Gestor de memoria</h3>
+<p>El gestor de memoria asigna memoria a los procesos, la protege para que ninguno invada la de otro, y permite que muchos convivan aunque no quepan todos en la RAM. [SILBERSCHATZ-OS, cap. 9-10]</p>
+<ul><li><strong>Memoria real (física)</strong>: el proceso usa direcciones físicas directas. Técnicas históricas de <strong>particiones fijas y variables</strong>, que sufren <strong>fragmentación</strong> interna (espacio desperdiciado dentro de una partición) y externa (huecos libres no contiguos).</li><li><strong>Memoria virtual</strong>: cada proceso "ve" un espacio de direcciones <strong>lógico</strong> propio y mayor que la RAM física. La <strong>MMU (Memory Management Unit)</strong>, hardware del procesador, traduce en cada acceso la dirección lógica a física. Las partes no usadas se mantienen en disco (<strong>swap / área de intercambio</strong>) y se cargan <strong>bajo demanda</strong>. Ventajas: ejecutar programas mayores que la RAM, aislar y proteger los espacios de cada proceso, y compartir páginas comunes.</li></ul>
+<p>Dos técnicas de organización del espacio:</p>
+<ul><li><strong>Paginación</strong>: divide la memoria <strong>lógica</strong> en <strong>páginas</strong> y la <strong>física</strong> en <strong>marcos (frames)</strong> del <strong>mismo tamaño</strong> (típicamente 4 KB). Una <strong>tabla de páginas</strong> por proceso mapea cada página a su marco. Elimina la fragmentación externa (cualquier página va en cualquier marco). La <strong>TLB (Translation Lookaside Buffer)</strong> es una caché de traducciones que acelera el acceso.</li><li><strong>Segmentación</strong>: divide la memoria en <strong>segmentos</strong> de <strong>tamaño variable</strong> según la lógica del programa (código, datos, pila), lo que respeta la visión del programador, pero reintroduce fragmentación externa. Suele combinarse con paginación (segmentación paginada).</li></ul>
+<p>Cuando se accede a una página que no está en RAM se produce un <strong>fallo de página (page fault)</strong>: el SO la trae de disco y, si no hay marcos libres, elige una <strong>víctima</strong> a expulsar con un algoritmo de <strong>reemplazo</strong>: <strong>óptimo</strong> (teórico), <strong>LRU (Least Recently Used)</strong>, <strong>FIFO</strong> (sufre la anomalía de Belady) o aproximaciones (segunda oportunidad/reloj). Un exceso de fallos por falta de RAM provoca <strong>hiperpaginación (thrashing)</strong>: el sistema pasa más tiempo intercambiando páginas que ejecutando, y el rendimiento se desploma; se controla con el modelo del <strong>conjunto de trabajo (working set)</strong>.</p>
+<div class="callout dato"><span class="kicker">DATO CLAVE EXAMEN</span><strong>Memoria virtual</strong> = espacio lógico mayor que la RAM, con la <strong>MMU</strong> traduciendo direcciones y el disco (swap) como respaldo. <strong>Paginación</strong> = bloques de <strong>tamaño fijo</strong> (página↔marco), sin fragmentación externa; <strong>segmentación</strong> = bloques de <strong>tamaño variable</strong> según la lógica del programa. <strong>Fallo de página</strong> = la página solicitada no está en RAM. <strong>Thrashing</strong> = degradación por exceso de fallos al faltar memoria.</div>
+<div class="callout ejercicio"><span class="kicker">EJERCICIO RESUELTO</span>Con páginas de <strong>4 KB</strong> (4.096 bytes), la dirección lógica se divide en <strong>número de página</strong> (bits altos) y <strong>desplazamiento</strong> (12 bits bajos, porque 2¹² = 4.096). Para la dirección lógica 9.000: página = 9.000 / 4.096 = <strong>2</strong>, desplazamiento = 9.000 mod 4.096 = <strong>808</strong>. Si la tabla de páginas indica que la página 2 está en el marco 5, la dirección física es 5 × 4.096 + 808 = <strong>21.288</strong>. La MMU hace este cálculo en cada acceso, acelerado por la TLB.</div>
+<p><strong>Paginación frente a segmentación:</strong></p>
+<table><thead><tr><th>Aspecto</th><th>Paginación</th><th>Segmentación</th></tr></thead><tbody><tr><td>Tamaño de bloque</td><td>Fijo (página = marco)</td><td>Variable (según la lógica)</td></tr><tr><td>Fragmentación</td><td>Interna (poca)</td><td>Externa</td></tr><tr><td>Visión del programador</td><td>Lineal, transparente</td><td>Lógica (código, datos, pila)</td></tr><tr><td>Traducción</td><td>Nº página + desplazamiento</td><td>Nº segmento + desplazamiento (con base y límite)</td></tr></tbody></table>
+<div class="callout ref"><span class="kicker">REFERENCIA CRUZADA</span>La jerarquía de memoria física (registros, caché, RAM, ROM) sobre la que se apoya esta gestión, y la propia MMU, se introducen en el Tema 11.</div>
+<h3>2.3. Gestor de entrada/salida y recursos hardware</h3>
+<p>El SO controla todos los dispositivos a través de los <strong>controladores (drivers)</strong>, módulos de software específicos que traducen las órdenes genéricas del SO al protocolo concreto de cada dispositivo, ofreciendo al resto del sistema una interfaz uniforme. [SILBERSCHATZ-OS, cap. 12][TANENBAUM-MOS, cap. 5]</p>
+<p>Mecanismos clave:</p>
+<ul><li><strong>Interrupciones</strong>: el dispositivo <strong>avisa</strong> a la CPU cuando termina una operación, en lugar de que la CPU pregunte continuamente (<strong>polling</strong>, espera activa que desperdicia ciclos). La CPU atiende la interrupción ejecutando su <strong>rutina de servicio (ISR)</strong>.</li><li><strong>DMA (Direct Memory Access)</strong>: un controlador especializado transfiere bloques de datos entre el dispositivo y la memoria <strong>sin</strong> intervención continua de la CPU, que solo es avisada al terminar. Imprescindible para discos y red de alta velocidad.</li><li><strong>Spooling</strong>: para dispositivos compartidos y lentos (impresoras), el SO almacena los trabajos en una <strong>cola en disco</strong> y los sirve en orden, permitiendo que las aplicaciones no esperen.</li><li><strong>Buffering y caché de disco</strong>: amortiguan la diferencia de velocidad entre la CPU y los dispositivos, y reducen los accesos físicos.</li></ul>
+<h3>2.4. Gestor de ficheros</h3>
+<p>El SO organiza la información persistente en <strong>ficheros</strong> y <strong>directorios</strong> sobre el almacenamiento, gestionando la asignación de espacio, los metadatos, el montaje de volúmenes y los permisos. Es uno de los componentes esenciales del SO, pero se desarrolla en profundidad en otro tema.</p>
+<div class="callout ref"><span class="kicker">REFERENCIA CRUZADA</span>La organización de ficheros, los sistemas de ficheros (FAT, NTFS, ext4…), los métodos de asignación (contigua, enlazada, indexada con inodos) y los esquemas de permisos se desarrollan en el Tema 13 (Organización de ficheros; seguridad de la información).</div>
+<h3>2.5. Seguridad y actualizaciones</h3>
+<p>El SO es responsable de la <strong>protección</strong> (mecanismos internos: aislamiento de procesos, control de acceso a los recursos) y participa en la <strong>seguridad</strong> frente a amenazas externas. Elementos esenciales:</p>
+<ul><li><strong>Autenticación</strong> de usuarios: contraseña, biometría, token, doble factor.</li><li><strong>Autorización / control de acceso</strong>: permisos, ACL, roles; principio de <strong>mínimo privilegio</strong>.</li><li><strong>Registro y auditoría (logging)</strong>: trazas de los accesos y eventos del sistema.</li><li><strong>Cifrado</strong>: de ficheros y de disco completo.</li><li><strong>Actualizaciones de seguridad (parcheado)</strong>: corrección periódica de vulnerabilidades; el SO sin parchear es la principal vía de ataque.</li></ul>
+<p>En el sector público, el <strong>Esquema Nacional de Seguridad</strong> y las <strong>guías CCN-STIC</strong> del Centro Criptológico Nacional definen el <strong>bastionado (hardening)</strong> obligatorio de los sistemas operativos. [ENS-RD311][CCN-STIC]</p>
+<div class="callout ref"><span class="kicker">REFERENCIA CRUZADA</span>Los conceptos de seguridad de los sistemas de información (amenazas, criptografía, firma digital) se desarrollan en el Tema 32; la administración, actualización y mantenimiento del SO ya en explotación, en el Tema 27.</div>
+<h3>2.6. Interfaz de usuario</h3>
+<p>El SO ofrece dos formas de interacción:</p>
+<ul><li><strong>CLI (Command Line Interface)</strong>: intérprete de comandos (<strong>shell</strong>). Potente, automatizable mediante <em>scripts</em>, ligera y reproducible; preferida en servidores y administración. Ejemplos: <strong>Bash</strong> (Linux), <strong>PowerShell</strong> (Windows).</li><li><strong>GUI (Graphical User Interface)</strong>: entorno gráfico con ventanas, iconos, menús y puntero (paradigma WIMP). Más accesible e intuitiva para el usuario final.</li></ul>
+<div class="callout dato"><span class="kicker">DATO CLAVE EXAMEN</span><strong>CLI</strong> (línea de comandos: potente, scriptable, ligera, servidores) vs <strong>GUI</strong> (gráfica: accesible, usuario final). La <strong>shell</strong> es el intérprete de comandos: <strong>Bash</strong> en Linux, <strong>PowerShell</strong> (orientada a objetos) en Windows.</div>
+<hr>
+<h2>3. Sistemas Windows</h2>
+<h3>3.1. Evolución e historia</h3>
+<p>Microsoft Windows pasó de ser un <strong>entorno gráfico sobre MS-DOS</strong> (Windows 1.0 en 1985; la serie 3.x) a un <strong>sistema operativo completo</strong>. Dos linajes confluyeron: la línea <strong>doméstica</strong> (95, 98, ME), aún apoyada en DOS, y la línea profesional <strong>NT</strong> (Windows NT, 1993), un SO nuevo de 32 bits con núcleo propio. Ambas se unificaron en <strong>Windows XP</strong> (2001). Hitos posteriores: <strong>7</strong> (2009), <strong>8</strong> (2012), <strong>10</strong> (2015) y <strong>11</strong> (2021). En el lado servidor, <strong>Windows Server</strong> (2003, 2008, 2012, 2016, 2019, 2022) es la base de la infraestructura corporativa, con <strong>Active Directory</strong> como pieza central. [WININTERNALS]</p>
+<h3>3.2. El núcleo (arquitectura NT)</h3>
+<p>Windows moderno se basa en el núcleo <strong>NT</strong>, de arquitectura <strong>híbrida</strong>: un núcleo amplio por rendimiento, pero con servicios modulares. Distingue <strong>modo núcleo</strong> —que contiene el <strong>Executive</strong> (gestores de procesos, memoria, E/S, seguridad), el <strong>Kernel</strong> (planificación y sincronización de bajo nivel), los <strong>drivers</strong> y la <strong>HAL</strong>— y <strong>modo usuario</strong> —procesos del sistema, subsistemas de entorno (Win32), servicios y aplicaciones—. La <strong>HAL (Hardware Abstraction Layer)</strong> aísla el núcleo de las particularidades del hardware concreto, lo que facilita la portabilidad entre plataformas. La configuración del sistema se centraliza en el <strong>Registro de Windows</strong> (base de datos jerárquica). [WININTERNALS]</p>
+<div class="callout dato"><span class="kicker">DATO CLAVE EXAMEN</span>El núcleo de Windows (<strong>NT</strong>) es <strong>híbrido</strong>; separa modo núcleo (Executive, Kernel, HAL, drivers) y modo usuario (subsistemas, servicios, apps). La <strong>HAL</strong> abstrae el hardware. La configuración vive en el <strong>Registro</strong>. No es un microkernel puro ni un monolítico puro.</div>
+<h3>3.3. PowerShell y línea de comandos</h3>
+<p>Windows ofrece la consola clásica (<code>cmd</code>) y, sobre todo, <strong>PowerShell</strong>: una shell y lenguaje de <em>scripting</em> orientado a <strong>objetos</strong> (no a texto plano como las shells Unix), construido sobre .NET. Sus comandos son <strong>cmdlets</strong> con la forma <code>Verbo-Nombre</code> (<code>Get-Process</code>, <code>Set-Service</code>, <code>Get-ChildItem</code>), y al encadenarlos por tubería se pasan <strong>objetos</strong> (con sus propiedades), no cadenas de texto. Es la herramienta estándar de automatización y administración de Windows, también en servidores. [MS-PWSH]</p>
+<h3>3.4. Sistema de ficheros</h3>
+<p>El sistema de ficheros nativo es <strong>NTFS</strong> (journaling, ACL granulares, compresión, cifrado <strong>EFS</strong>, cuotas, enlaces, instantáneas). Para escenarios de gran volumen y resiliencia existe <strong>ReFS (Resilient File System)</strong>, con integridad por checksums. <strong>FAT32/exFAT</strong> se reservan para compatibilidad y soportes extraíbles. [MS-NTFS]</p>
+<div class="callout ref"><span class="kicker">REFERENCIA CRUZADA</span>El detalle interno de NTFS, ext4 y demás sistemas de ficheros, el journaling y los permisos/ACL se desarrolla en el Tema 13.</div>
+<h3>3.5. Interfaz gráfica</h3>
+<p>Windows <strong>integra de forma nativa</strong> su entorno gráfico (escritorio, menú Inicio, barra de tareas, explorador de archivos), gestionado por subsistemas del propio SO. A diferencia de Linux, la GUI <strong>no es separable ni opcional</strong>: forma parte indisociable del sistema (salvo ediciones específicas como Server Core, orientadas a línea de comandos).</p>
+<h3>3.6. Seguridad y actualizaciones</h3>
+<ul><li><strong>UAC (User Account Control)</strong>: solicita confirmación explícita para las acciones que requieren privilegios de administrador, aplicando el mínimo privilegio.</li><li><strong>Microsoft Defender</strong>: antivirus y antimalware integrado.</li><li><strong>BitLocker</strong>: cifrado de disco completo (apoyado en el chip <strong>TPM</strong>).</li><li><strong>Windows Update</strong>: distribución de parches; en entornos corporativos se centraliza con <strong>WSUS</strong> o <strong>Microsoft Intune</strong>.</li><li><strong>Active Directory (AD)</strong>: servicio de <strong>directorio</strong> que centraliza, en un <strong>dominio</strong>, la autenticación (protocolo <strong>Kerberos</strong>), los usuarios, los equipos y las <strong>políticas de grupo (GPO)</strong> que aplican configuración y seguridad de forma uniforme a miles de puestos. [MS-AD][MS-WINSEC]</li></ul>
+<div class="callout ayto"><span class="kicker">EJEMPLO AYTO MADRID</span>El parque de puestos de trabajo del Ayuntamiento se administra típicamente con un <strong>dominio Active Directory</strong>: la autenticación de cada empleado, los permisos sobre las carpetas compartidas y la configuración de seguridad (bloqueo de pantalla, cifrado BitLocker, ventana de actualizaciones, restricción de software) se aplican de forma centralizada mediante <strong>GPO</strong>, siguiendo las guías <strong>CCN-STIC</strong> de bastionado.</div>
+<h3>3.7. Procesos, servicios y arranque</h3>
+<p>Windows ejecuta <strong>procesos</strong> (<code>.exe</code>) y, en segundo plano, <strong>servicios</strong> (procesos sin interfaz que arrancan con el sistema: spooler de impresión, actualizaciones, etc.), gestionados por el <strong>Administrador de Control de Servicios</strong>. El arranque moderno parte de <strong>UEFI</strong> → cargador <code>bootmgr</code>/<code>winload</code> → núcleo NT → sesión de usuario. Herramientas de administración: Administrador de tareas, <code>services.msc</code>, el <strong>Registro</strong> (<code>regedit</code>) y el <strong>Visor de eventos</strong> para la auditoría.</p>
+<div class="callout ref"><span class="kicker">REFERENCIA CRUZADA</span>El firmware <strong>UEFI</strong> y el arranque seguro (Secure Boot) sobre el que se apoya este proceso se tratan en el Tema 11.</div>
+<h3>3.8. Ediciones y distribución</h3>
+<p>Windows se ofrece en <strong>ediciones</strong> según el uso: <strong>Home, Pro y Enterprise</strong> (cliente), y <strong>Windows Server</strong> en ediciones Standard y Datacenter. Es <strong>software propietario</strong> con licencia de pago (por equipo, o por usuario/dispositivo mediante CAL en servidor). La edición <strong>Server Core</strong> prescinde de la GUI completa para reducir recursos y superficie de ataque en servidores.</p>
+<hr>
+<h2>4. Sistemas Unix y Linux</h2>
+<h3>4.1. Historia de UNIX y el estándar POSIX</h3>
+<p><strong>UNIX</strong> nació en 1969 en los <strong>Bell Labs</strong> (Ken Thompson, Dennis Ritchie). Su reescritura en lenguaje <strong>C</strong> (1973) lo hizo <strong>portable</strong> entre máquinas, algo decisivo para su difusión en universidades y empresas. De UNIX derivan dos grandes familias: <strong>System V</strong> (AT&amp;T) y <strong>BSD</strong> (Berkeley). Ante la proliferación de "Unix" incompatibles surgió el estándar <strong>POSIX</strong> (IEEE 1003), que normaliza la <strong>API del sistema</strong>, la <strong>shell</strong> y las <strong>utilidades</strong>, garantizando que el software portátil funcione en cualquier sistema conforme. [POSIX]</p>
+<p><strong>GNU y Linux.</strong> En 1983, Richard Stallman inicia el proyecto <strong>GNU</strong> ("GNU's Not Unix"), un sistema Unix <strong>libre</strong> con la licencia <strong>GPL</strong>, del que solo faltaba un núcleo maduro. En <strong>1991, Linus Torvalds</strong> publica el <strong>núcleo Linux</strong>. La combinación del núcleo Linux con las herramientas GNU dio lugar a <strong>GNU/Linux</strong>, un sistema operativo libre y completo. [LOVE-LKD][GPL]</p>
+<div class="callout dato"><span class="kicker">DATO CLAVE EXAMEN</span><strong>UNIX</strong>: 1969, Bell Labs (Thompson y Ritchie), reescrito en <strong>C</strong> en 1973 (lo hizo portable). <strong>POSIX</strong>: norma <strong>IEEE 1003</strong> de portabilidad entre sistemas Unix. <strong>Linux</strong>: Linus Torvalds publica el <strong>núcleo</strong> en <strong>1991</strong>; combinado con las herramientas <strong>GNU</strong> (Stallman, licencia GPL) forma <strong>GNU/Linux</strong>. Linux, en rigor, es solo el <strong>núcleo</strong>.</div>
+<h3>4.2. El kernel Linux</h3>
+<p>El núcleo de Linux es <strong>monolítico pero modular</strong>: todos los servicios principales (procesos, memoria, red, sistemas de ficheros) se ejecutan en modo núcleo por rendimiento, pero pueden cargarse y descargarse <strong>módulos</strong> en caliente (drivers, sistemas de ficheros) sin reiniciar. Una pieza clave es el <strong>VFS (Virtual File System)</strong>, que ofrece una <strong>interfaz común</strong> a los muy distintos sistemas de ficheros (ext4, XFS, Btrfs, NFS), de modo que las aplicaciones los usan de forma uniforme. El arranque y la gestión de servicios modernos se apoyan en <strong>systemd</strong> (el <code>init</code> actual de la mayoría de distribuciones). [LOVE-LKD][KERNEL-DOC]</p>
+<div class="callout dato"><span class="kicker">DATO CLAVE EXAMEN</span>El kernel Linux es <strong>monolítico modular</strong>: núcleo único en modo privilegiado, con <strong>módulos cargables en caliente</strong>. El <strong>VFS</strong> ofrece una interfaz única para ext4, XFS, etc. El gestor de arranque y servicios habitual es <strong>systemd</strong>.</div>
+<h3>4.3. La shell y la línea de comandos</h3>
+<p>La <strong>shell</strong> es el intérprete de comandos; la más extendida es <strong>Bash</strong> (Bourne Again SHell). Sobre los principios de Unix —"<strong>todo es un fichero</strong>", y "programas pequeños que hacen una cosa bien y se combinan"— se construye una administración muy potente mediante <strong>tuberías (pipes <code>|</code>)</strong>, <strong>redirecciones</strong> (<code>&gt;</code>, <code>&lt;</code>) y <em>scripts</em>. [GNU-BASH]</p>
+<div class="callout ejercicio"><span class="kicker">EJERCICIO RESUELTO</span>El comando <code>ps aux | grep apache | wc -l</code> encadena tres programas con tuberías: <code>ps aux</code> lista todos los procesos, <code>grep apache</code> filtra los que contienen "apache" y <code>wc -l</code> cuenta las líneas resultantes → número de procesos de Apache en ejecución. Esta composición de herramientas simples es la esencia de la filosofía Unix.</div>
+<p>Comandos habituales de administración: <code>ls</code>, <code>cd</code>, <code>cp</code>, <code>mv</code>, <code>rm</code> (ficheros); <code>chmod</code>, <code>chown</code> (permisos); <code>ps</code>, <code>top</code>, <code>kill</code> (procesos); <code>df</code>, <code>du</code>, <code>mount</code> (almacenamiento); <code>apt</code>/<code>dnf</code> (paquetes); <code>systemctl</code> (servicios); <code>man</code> (ayuda).</p>
+<p><strong>Arranque y servicios con systemd.</strong> El primer proceso del sistema (PID 1) es <strong>systemd</strong>, que sustituyó al <code>init</code> tradicional de System V (con sus <em>runlevels</em> 0-6). systemd gestiona los servicios como <strong>units</strong> y agrupa estados en <strong>targets</strong> (p. ej. <code>multi-user.target</code> ≈ modo consola multiusuario, <code>graphical.target</code> ≈ con entorno gráfico). Se administra con <code>systemctl start/stop/enable/status &lt;servicio&gt;</code> y los registros con <code>journalctl</code>.</p>
+<div class="callout dato"><span class="kicker">DATO CLAVE EXAMEN</span>En Linux moderno el proceso <strong>PID 1</strong> es <strong>systemd</strong> (sustituye al <code>init</code> System V y sus <em>runlevels</em>). Gestiona servicios (<em>units</em>) y estados del sistema (<em>targets</em>); se controla con <code>systemctl</code>. La shell sigue la filosofía "todo es un fichero" y compone programas con tuberías.</div>
+<h3>4.4. Sistemas de ficheros y jerarquía (FHS)</h3>
+<p>Linux usa principalmente <strong>ext4</strong> (con journaling), y también <strong>XFS</strong> (alto rendimiento en servidores) y <strong>Btrfs/ZFS</strong> (copy-on-write, snapshots, checksums). La organización de directorios sigue el <strong>FHS (Filesystem Hierarchy Standard)</strong>, con una <strong>raíz única <code>/</code></strong> de la que cuelga todo (no hay letras de unidad: los discos se <strong>montan</strong> en directorios):</p>
+<ul><li><code>/</code> raíz · <code>/bin</code>, <code>/usr/bin</code> binarios · <code>/etc</code> configuración · <code>/home</code> carpetas de usuarios · <code>/var</code> datos variables (logs, colas) · <code>/tmp</code> temporales · <code>/dev</code> dispositivos · <code>/proc</code> y <code>/sys</code> información del kernel en tiempo real · <code>/mnt</code>, <code>/media</code> puntos de montaje · <code>/boot</code> arranque. [FHS]</li></ul>
+<div class="callout dato"><span class="kicker">DATO CLAVE EXAMEN</span>En Linux todo cuelga de una <strong>raíz única <code>/</code></strong> (sin letras de unidad C:, D:…); los discos y particiones se <strong>montan</strong> en directorios. El <strong>FHS</strong> estandariza la jerarquía: <code>/etc</code> (configuración), <code>/home</code> (usuarios), <code>/var</code> (logs y datos variables), <code>/bin</code> (binarios), <code>/dev</code> (dispositivos), <code>/proc</code> (kernel).</div>
+<h3>4.5. Interfaces gráficas</h3>
+<p>A diferencia de Windows, la GUI de Linux es <strong>modular y opcional</strong>: se compone de un <strong>servidor gráfico</strong> (<strong>X11/X.Org</strong> o el más moderno <strong>Wayland</strong>) más un <strong>entorno de escritorio</strong> (GNOME, KDE Plasma, XFCE…). Un servidor puede funcionar perfectamente <strong>sin entorno gráfico</strong> (solo CLI), lo que ahorra recursos y reduce la superficie de ataque. [WAYLAND-DOC]</p>
+<h3>4.6. Seguridad y actualizaciones</h3>
+<ul><li><strong>Modelo de permisos POSIX</strong> (usuario/grupo/otros, <code>rwx</code>) y <strong>ACL</strong>; el superusuario es <strong>root</strong> (UID 0).</li><li><strong>sudo</strong>: ejecuta comandos puntuales con privilegios elevados de forma <strong>controlada y auditada</strong>, en lugar de trabajar permanentemente como root (principio de mínimo privilegio).</li><li><strong>MAC (Control de Acceso Obligatorio)</strong>: <strong>SELinux</strong> (Red Hat) y <strong>AppArmor</strong> (Debian/Ubuntu) refuerzan el control de acceso por encima de los permisos discrecionales.</li><li><strong>Gestores de paquetes</strong>: actualizan el sistema desde <strong>repositorios firmados</strong>: <strong>APT/dpkg</strong> (Debian/Ubuntu) y <strong>DNF/RPM</strong> (Red Hat/Fedora). Centralizan la instalación y el parcheado.</li></ul>
+<div class="callout ref"><span class="kicker">REFERENCIA CRUZADA</span>El detalle del esquema de permisos POSIX (<code>rwx</code>, notación octal, bits setuid/setgid/sticky) y las ACL se desarrolla en el Tema 13 (seguridad de la información).</div>
+<h3>4.7. Distribuciones y software libre</h3>
+<p>Una <strong>distribución</strong> empaqueta el kernel Linux, las herramientas GNU, un gestor de paquetes, un instalador y software seleccionado, con su propia política de versiones y soporte. Familias principales: <strong>Debian</strong> (y su derivada <strong>Ubuntu</strong>, con APT), <strong>Red Hat/RHEL</strong> (y <strong>Fedora/Rocky/Alma</strong>, con RPM/DNF), <strong>SUSE</strong> y <strong>Arch</strong>. El <strong>software libre</strong> (GPL y licencias afines) garantiza las cuatro libertades —usar, estudiar, modificar y distribuir— y encaja con el principio de <strong>estándares abiertos</strong> y reutilización del sector público. [GPL][ENI-RD4-2010]</p>
+<div class="callout ayto"><span class="kicker">EJEMPLO AYTO MADRID</span>En los servidores de la Administración es habitual emplear distribuciones <strong>Linux empresariales</strong> (Debian, Ubuntu Server, RHEL) por su estabilidad, seguridad, ausencia de coste de licencia y alineamiento con la política de <strong>fuentes abiertas</strong> del sector público. Conviven con servidores Windows según la aplicación y el proveedor del software.</div>
+<hr>
+<h2>5. Sistemas operativos para dispositivos móviles</h2>
+<h3>5.1. Factores diferenciadores</h3>
+<p>Los SO móviles se diseñan bajo restricciones específicas frente a los de escritorio [TANENBAUM-MOS, cap. 10]:</p>
+<ul><li><strong>Energía</strong>: la duración de la batería es crítica; el SO gestiona de forma agresiva la suspensión de aplicaciones, el escalado de frecuencia y el consumo.</li><li><strong>Recursos limitados</strong>: menos RAM y CPU que un equipo de escritorio; gestión de memoria muy ajustada, con cierre automático de apps en segundo plano cuando falta memoria.</li><li><strong>Interfaz táctil</strong> y <strong>sensores</strong> integrados (GPS, acelerómetro, giroscopio, cámara, NFC, lector de huella/rostro).</li><li><strong>Conectividad</strong> permanente (datos móviles, Wi-Fi, Bluetooth) y modelo centralizado de <strong>tienda de aplicaciones (app store)</strong>.</li><li><strong>Seguridad por aislamiento (sandboxing)</strong>: cada aplicación se ejecuta <strong>aislada</strong>, con acceso solo a sus propios datos y a los <strong>permisos</strong> que el usuario le concede explícitamente.</li></ul>
+<div class="callout dato"><span class="kicker">DATO CLAVE EXAMEN</span>Los dos grandes SO móviles: <strong>Android</strong> (Google, basado en el <strong>kernel Linux</strong>) e <strong>iOS</strong> (Apple, basado en <strong>Darwin/Unix-BSD</strong>). Ambos aíslan cada app en un <strong>sandbox</strong> y aplican <strong>permisos por aplicación</strong>; priorizan la <strong>energía</strong> y operan con recursos limitados.</div>
+<h3>5.2. Android</h3>
+<p><strong>Android</strong> (Google, 2008) se construye sobre el <strong>kernel Linux</strong>. Su arquitectura por capas, de abajo arriba, comprende: el <strong>kernel Linux</strong> (drivers, gestión de procesos, memoria y energía); la <strong>HAL</strong> y las <strong>bibliotecas nativas</strong> (C/C++); el entorno de ejecución <strong>ART (Android Runtime)</strong>, que ejecuta las apps; el <strong>framework de aplicaciones</strong> (servicios del sistema: actividades, notificaciones, localización); y las <strong>aplicaciones</strong>. Cada app se ejecuta <strong>aislada</strong>, con su propio <strong>UID</strong> de Linux, y desde Android 6 los <strong>permisos</strong> sensibles (ubicación, cámara, micrófono, contactos) se conceden <strong>en tiempo de ejecución</strong> y son revocables. El refuerzo de seguridad obligatorio se realiza con <strong>SELinux</strong>. Es de <strong>código abierto</strong> (<strong>AOSP</strong>) y lo adaptan numerosos fabricantes. [AOSP][ANDROID-SEC]</p>
+<h3>5.3. iOS</h3>
+<p><strong>iOS</strong> (Apple, 2007) se basa en <strong>Darwin</strong>, el núcleo Unix de Apple, cuyo corazón es <strong>XNU</strong> (híbrido: micronúcleo <strong>Mach</strong> + componentes <strong>BSD</strong>), compartido con macOS. Es un sistema <strong>cerrado/propietario</strong>, con control estricto del hardware y de la única vía de instalación, el <strong>App Store</strong>. Su seguridad se apoya en el <strong>sandboxing</strong> de cada app, el <strong>cifrado</strong> del dispositivo por defecto, el <strong>arranque seguro</strong> encadenado y el <strong>Secure Enclave</strong>, un coprocesador aislado que custodia las claves y los datos biométricos (Touch ID / Face ID). [APPLE-PSEC][APPLE-DARWIN]</p>
+<div class="callout dato"><span class="kicker">DATO CLAVE EXAMEN</span><strong>Android</strong>: kernel <strong>Linux</strong>, abierto (AOSP), cada app con <strong>UID</strong> propio en sandbox, permisos <strong>en tiempo de ejecución</strong>, MAC con <strong>SELinux</strong>. <strong>iOS</strong>: núcleo <strong>Darwin/XNU</strong> (Mach + BSD), <strong>cerrado/propietario</strong>, sandboxing, <strong>Secure Enclave</strong> para credenciales y biometría. Ambos derivan de Unix por vías distintas.</div>
+<h3>5.4. Comparativa y gestión de dispositivos móviles (MDM)</h3>
+<table><thead><tr><th>Aspecto</th><th>Android</th><th>iOS</th></tr></thead><tbody><tr><td>Base</td><td>Kernel Linux</td><td>Darwin/XNU (Mach + BSD)</td></tr><tr><td>Modelo</td><td>Abierto (AOSP), multifabricante</td><td>Cerrado, solo hardware Apple</td></tr><tr><td>Apps</td><td>Google Play + tiendas alternativas</td><td>Solo App Store</td></tr><tr><td>Permisos</td><td>En tiempo de ejecución, revocables</td><td>En tiempo de ejecución</td></tr><tr><td>Seguridad reforzada</td><td>SELinux, sandbox por UID</td><td>Sandbox, Secure Enclave, arranque seguro</td></tr></tbody></table>
+<p>En el entorno corporativo, los móviles y tabletas se administran de forma centralizada con soluciones <strong>MDM (Mobile Device Management)</strong> / EMM: inscripción de dispositivos, aplicación de políticas de seguridad (cifrado obligatorio, PIN, restricciones), distribución de aplicaciones, separación del <strong>perfil corporativo</strong> del personal y <strong>borrado remoto</strong>.</p>
+<div class="callout ayto"><span class="kicker">EJEMPLO AYTO MADRID</span>Los dispositivos móviles corporativos del Ayuntamiento (tabletas de inspección de la vía pública, móviles de servicios) se gestionan con una plataforma <strong>MDM</strong>: permite forzar el cifrado y el bloqueo, distribuir y actualizar las apps municipales, separar lo corporativo de lo personal y <strong>borrar remotamente</strong> un terminal perdido o robado para proteger los datos, en cumplimiento del ENS y de la normativa de protección de datos.</div>
+<hr>
+<h2>Resumen final</h2>
+<p>Este tema describe el <strong>sistema operativo</strong> como la capa que convierte el hardware en una máquina utilizable, segura y compartida, en cinco planos:</p>
+<ol><li><strong>Concepto y características</strong> — el SO como <strong>máquina extendida</strong> y <strong>gestor de recursos</strong>, con la separación <strong>modo núcleo/usuario</strong> y la <strong>syscall</strong> como frontera; multitarea/multiproceso/multihilo; <strong>arquitecturas</strong> (monolítica, microkernel, híbrida, capas) y <strong>tipologías</strong> (lotes, tiempo compartido, tiempo real, distribuido, empotrado).</li><li><strong>Componentes</strong> — gestor de <strong>procesos</strong> (PCB, estados, planificación, concurrencia, interbloqueo de Coffman), de <strong>memoria</strong> (virtual, paginación, segmentación, fallo de página, thrashing), de <strong>E/S</strong> (drivers, interrupciones, DMA, spooling), de <strong>ficheros</strong>, <strong>seguridad</strong> e <strong>interfaz</strong> (CLI/GUI).</li><li><strong>Windows</strong> — núcleo <strong>NT híbrido</strong>, HAL, Registro, <strong>PowerShell</strong>, <strong>NTFS</strong>, <strong>Active Directory</strong> y un ecosistema <strong>propietario</strong> centralizado.</li><li><strong>Unix/Linux</strong> — <strong>UNIX/POSIX</strong>, kernel <strong>monolítico modular</strong> con VFS y systemd, shell <strong>Bash</strong>, <strong>FHS</strong> con raíz única, <strong>sudo</strong>/SELinux y software <strong>libre</strong> en múltiples distribuciones.</li><li><strong>Móviles</strong> — <strong>Android</strong> (sobre kernel Linux, abierto) e <strong>iOS</strong> (sobre Darwin/Unix, cerrado), con <strong>sandboxing</strong>, permisos por aplicación, <strong>Secure Enclave</strong> y gestión corporativa <strong>MDM</strong>.</li></ol>
+<p>La idea transversal para el C1: el SO <strong>media entre las aplicaciones y el hardware</strong>, repartiendo CPU, memoria y dispositivos con <strong>eficiencia, aislamiento y seguridad</strong>; y en la Administración, su configuración debe ajustarse a los requisitos de <strong>seguridad (ENS, guías CCN-STIC)</strong> y al uso de <strong>estándares abiertos (ENI)</strong>.</p></section><section id="tab-diagramas" class="tab-content"><hr>
+<h2>Índice de diagramas</h2>
+<table><thead><tr><th>ID</th><th>Título</th><th>Sección</th><th>Tipo</th><th>Formato</th></tr></thead><tbody><tr><td>D1</td><td>El SO como capa: hardware, núcleo y aplicaciones</td><td>§1.1</td><td>Capas</td><td>640×300</td></tr><tr><td>D2</td><td>Modo usuario vs modo núcleo y la syscall</td><td>§1.1</td><td>Flujo</td><td>660×300</td></tr><tr><td>D3</td><td>Estados de un proceso</td><td>§2.1</td><td>Transiciones</td><td>680×340</td></tr><tr><td>D4</td><td>Planificación Round-Robin (diagrama de Gantt)</td><td>§2.1</td><td>Gantt</td><td>680×260</td></tr><tr><td>D5</td><td>Proceso vs hilo</td><td>§2.1</td><td>Estructura</td><td>640×300</td></tr><tr><td>D6</td><td>Las 4 condiciones de Coffman (interbloqueo)</td><td>§2.1</td><td>Conceptual</td><td>640×320</td></tr><tr><td>D7</td><td>Memoria virtual: paginación y MMU</td><td>§2.2</td><td>Estructura</td><td>680×340</td></tr><tr><td>D8</td><td>Arquitecturas del núcleo: monolítico, microkernel, híbrido</td><td>§1.3</td><td>Comparativa</td><td>700×340</td></tr><tr><td>D9</td><td>Arquitectura del núcleo Windows NT</td><td>§3.2</td><td>Capas</td><td>660×340</td></tr><tr><td>D10</td><td>Jerarquía de ficheros de Linux (FHS)</td><td>§4.4</td><td>Árbol</td><td>660×340</td></tr><tr><td>D11</td><td>Arquitectura de Android</td><td>§5.2</td><td>Capas</td><td>660×360</td></tr><tr><td>D12</td><td>Android vs iOS</td><td>§5.4</td><td>Comparativa</td><td>680×320</td></tr></tbody></table>
+<hr>
+<h2>D1 · El SO como capa: hardware, núcleo y aplicaciones</h2>
+<p><strong>Sección</strong>: §1.1 — Definición y funciones <strong>Propósito</strong>: Situar el SO entre el hardware y las aplicaciones.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="El sistema operativo como capa entre el hardware y las aplicaciones">
+  <style>.t{font:700 15px system-ui,sans-serif;fill:#fff}.s{font:12px system-ui,sans-serif;fill:#1a1a1a}</style>
+  <rect x="80" y="40" width="480" height="48" rx="6" fill="#6ea3d2"/><text x="320" y="70" text-anchor="middle" class="t">Aplicaciones / Usuarios</text>
+  <rect x="80" y="108" width="480" height="48" rx="6" fill="#0055a0"/><text x="320" y="132" text-anchor="middle" class="t">Sistema Operativo</text>
+  <text x="320" y="150" text-anchor="middle" class="s" fill="#cfe2f3">procesos · memoria · E/S · ficheros · seguridad · interfaz</text>
+  <rect x="80" y="176" width="480" height="48" rx="6" fill="#003d73"/><text x="320" y="206" text-anchor="middle" class="t">Hardware (CPU, memoria, dispositivos)</text>
+  <text x="320" y="255" text-anchor="middle" class="s" fill="#666">Máquina extendida (hacia arriba) · Gestor de recursos (hacia abajo)</text>
+  <text x="600" y="290" text-anchor="end" font="11px system-ui,sans-serif" fill="#666">[Fuente: SILBERSCHATZ-OS, cap. 1]</text>
+</svg>
+<hr>
+<h2>D2 · Modo usuario vs modo núcleo y la syscall</h2>
+<p><strong>Sección</strong>: §1.1 — Modo núcleo y modo usuario <strong>Propósito</strong>: Mostrar el cambio controlado a modo núcleo mediante la llamada al sistema.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" role="img" aria-label="Cambio de modo usuario a modo núcleo mediante una llamada al sistema">
+  <style>.t{font:700 13px system-ui,sans-serif;fill:#0055a0}.b{font:600 12px system-ui,sans-serif;fill:#fff}.s{font:11px system-ui,sans-serif;fill:#444}</style>
+  <rect x="40" y="50" width="580" height="70" rx="6" fill="#e8f0f8" stroke="#0055a0"/>
+  <text x="50" y="40" class="t">Modo usuario (restringido)</text>
+  <rect x="70" y="68" width="160" height="36" rx="4" fill="#6ea3d2"/><text x="150" y="91" text-anchor="middle" class="b">Aplicación</text>
+  <rect x="40" y="180" width="580" height="70" rx="6" fill="#003d73"/>
+  <text x="50" y="170" class="t">Modo núcleo (privilegiado)</text>
+  <rect x="70" y="196" width="200" height="36" rx="4" fill="#0055a0"/><text x="170" y="219" text-anchor="middle" class="b">Núcleo del SO</text>
+  <path d="M 230 86 L 430 86 L 430 196" stroke="#d13c3c" stroke-width="2" fill="none" marker-end="url(#a2)"/>
+  <text x="300" y="80" class="s" fill="#d13c3c">syscall (trap)</text>
+  <path d="M 470 196 L 470 86 L 250 86" stroke="#2d8659" stroke-width="2" fill="none" marker-end="url(#a2)"/>
+  <text x="480" y="150" class="s" fill="#2d8659">retorno</text>
+  <defs><marker id="a2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><polygon points="0,0 10,5 0,10" fill="#444"/></marker></defs>
+  <text x="640" y="290" text-anchor="end" font="11px system-ui,sans-serif" fill="#666">[Fuente: STALLINGS-OS]</text>
+</svg>
+<hr>
+<h2>D3 · Estados de un proceso</h2>
+<p><strong>Sección</strong>: §2.1 — Gestor de procesos <strong>Propósito</strong>: Diagrama de transiciones entre los estados de un proceso.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" role="img" aria-label="Estados de un proceso y sus transiciones">
+  <style>.n{fill:#0055a0}.b{font:700 12px system-ui,sans-serif;fill:#fff}.l{font:11px system-ui,sans-serif;fill:#444}</style>
+  <ellipse cx="120" cy="70" rx="55" ry="28" fill="#6ea3d2"/><text x="120" y="75" text-anchor="middle" class="b">Nuevo</text>
+  <ellipse cx="340" cy="70" rx="55" ry="28" class="n"/><text x="340" y="75" text-anchor="middle" class="b">Listo</text>
+  <ellipse cx="340" cy="240" rx="55" ry="28" class="n"/><text x="340" y="245" text-anchor="middle" class="b">Ejecución</text>
+  <ellipse cx="560" cy="240" rx="55" ry="28" fill="#e89822"/><text x="560" y="245" text-anchor="middle" class="b">Bloqueado</text>
+  <ellipse cx="560" cy="70" rx="55" ry="28" fill="#2d8659"/><text x="560" y="75" text-anchor="middle" class="b">Terminado</text>
+  <path d="M 175 70 L 283 70" stroke="#444" stroke-width="2" marker-end="url(#a3)"/><text x="200" y="60" class="l">admitido</text>
+  <path d="M 340 98 L 340 210" stroke="#444" stroke-width="2" marker-end="url(#a3)"/><text x="345" y="160" class="l">despacho</text>
+  <path d="M 360 212 Q 420 140 360 100" stroke="#444" stroke-width="2" fill="none" marker-end="url(#a3)"/><text x="410" y="160" class="l">expulsión (quantum)</text>
+  <path d="M 395 240 L 503 240" stroke="#444" stroke-width="2" marker-end="url(#a3)"/><text x="410" y="230" class="l">espera E/S</text>
+  <path d="M 560 212 L 410 90" stroke="#444" stroke-width="2" marker-end="url(#a3)"/><text x="470" y="150" class="l">fin E/S</text>
+  <path d="M 393 230 L 510 90" stroke="#2d8659" stroke-width="2" marker-end="url(#a3)"/><text x="455" y="200" class="l" fill="#2d8659">termina</text>
+  <defs><marker id="a3" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><polygon points="0,0 10,5 0,10" fill="#444"/></marker></defs>
+  <text x="660" y="328" text-anchor="end" font="11px system-ui,sans-serif" fill="#666">[Fuente: SILBERSCHATZ-OS, cap. 3]</text>
+</svg>
+<hr>
+<h2>D4 · Planificación Round-Robin (diagrama de Gantt)</h2>
+<p><strong>Sección</strong>: §2.1 — Planificación de la CPU <strong>Propósito</strong>: Visualizar el reparto por turnos (quantum = 4) del ejercicio resuelto.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" role="img" aria-label="Diagrama de Gantt de planificación Round-Robin con quantum 4">
+  <style>.b{font:700 12px system-ui,sans-serif;fill:#fff}.t{font:700 13px system-ui,sans-serif;fill:#0055a0}.x{font:11px system-ui,sans-serif;fill:#444}</style>
+  <text x="40" y="40" class="t">Quantum = 4 · P1=8, P2=4, P3=9</text>
+  <g>
+    <rect x="40" y="70" width="80" height="46" fill="#0055a0"/><text x="80" y="98" text-anchor="middle" class="b">P1</text>
+    <rect x="120" y="70" width="80" height="46" fill="#6ea3d2"/><text x="160" y="98" text-anchor="middle" class="b">P2</text>
+    <rect x="200" y="70" width="80" height="46" fill="#e89822"/><text x="240" y="98" text-anchor="middle" class="b">P3</text>
+    <rect x="280" y="70" width="80" height="46" fill="#0055a0"/><text x="320" y="98" text-anchor="middle" class="b">P1</text>
+    <rect x="360" y="70" width="80" height="46" fill="#e89822"/><text x="400" y="98" text-anchor="middle" class="b">P3</text>
+    <rect x="440" y="70" width="20" height="46" fill="#e89822"/><text x="450" y="98" text-anchor="middle" class="b">P3</text>
+  </g>
+  <g class="x">
+    <text x="40" y="135">0</text><text x="116" y="135">4</text><text x="196" y="135">8</text><text x="276" y="135">12</text><text x="356" y="135">16</text><text x="436" y="135">20</text><text x="456" y="135">21</text>
+  </g>
+  <text x="40" y="175" class="x">P2 termina en t=8 · P1 en t=16 · P3 en t=21</text>
+  <text x="40" y="198" class="x">Ningún proceso monopoliza la CPU (frente a FCFS)</text>
+  <text x="660" y="248" text-anchor="end" font="11px system-ui,sans-serif" fill="#666">[Fuente: SILBERSCHATZ-OS, cap. 5]</text>
+</svg>
+<hr>
+<h2>D5 · Proceso vs hilo</h2>
+<p><strong>Sección</strong>: §2.1 — Gestor de procesos <strong>Propósito</strong>: Mostrar que los hilos comparten la memoria del proceso pero tienen su propia pila.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="Comparación entre proceso de un solo hilo y proceso multihilo">
+  <style>.t{font:700 13px system-ui,sans-serif;fill:#0055a0}.b{font:600 11px system-ui,sans-serif;fill:#fff}.l{font:11px system-ui,sans-serif;fill:#444}</style>
+  <text x="150" y="34" text-anchor="middle" class="t">Proceso monohilo</text>
+  <rect x="60" y="50" width="180" height="150" rx="6" fill="#e8f0f8" stroke="#0055a0"/>
+  <rect x="75" y="65" width="150" height="28" fill="#0055a0"/><text x="150" y="84" text-anchor="middle" class="b">Código + Datos</text>
+  <rect x="75" y="100" width="150" height="28" fill="#3378b9"/><text x="150" y="119" text-anchor="middle" class="b">Montículo</text>
+  <rect x="75" y="150" width="150" height="40" fill="#e89822"/><text x="150" y="174" text-anchor="middle" class="b">Pila + registros (1 hilo)</text>
+  <text x="450" y="34" text-anchor="middle" class="t">Proceso multihilo</text>
+  <rect x="340" y="50" width="260" height="150" rx="6" fill="#e8f0f8" stroke="#0055a0"/>
+  <rect x="355" y="65" width="230" height="28" fill="#0055a0"/><text x="470" y="84" text-anchor="middle" class="b">Código + Datos + Montículo (compartidos)</text>
+  <rect x="355" y="150" width="70" height="40" fill="#e89822"/><text x="390" y="174" text-anchor="middle" class="b">Pila h1</text>
+  <rect x="435" y="150" width="70" height="40" fill="#e89822"/><text x="470" y="174" text-anchor="middle" class="b">Pila h2</text>
+  <rect x="515" y="150" width="70" height="40" fill="#e89822"/><text x="550" y="174" text-anchor="middle" class="b">Pila h3</text>
+  <text x="60" y="235" class="l">Los hilos comparten código, datos y montículo; cada uno tiene su propia pila y registros.</text>
+  <text x="630" y="288" text-anchor="end" font="11px system-ui,sans-serif" fill="#666">[Fuente: SILBERSCHATZ-OS, cap. 4]</text>
+</svg>
+<hr>
+<h2>D6 · Las 4 condiciones de Coffman (interbloqueo)</h2>
+<p><strong>Sección</strong>: §2.1 — Interbloqueo <strong>Propósito</strong>: Recordar las cuatro condiciones necesarias y el grafo de espera circular.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-label="Las cuatro condiciones de Coffman y un ciclo de espera circular">
+  <style>.t{font:700 13px system-ui,sans-serif;fill:#0055a0}.c{font:12px system-ui,sans-serif;fill:#1a1a1a}.b{font:700 12px system-ui,sans-serif;fill:#fff}.l{font:11px system-ui,sans-serif;fill:#444}</style>
+  <text x="40" y="40" class="t">4 condiciones (todas a la vez):</text>
+  <text x="40" y="70" class="c">1 · Exclusión mutua</text>
+  <text x="40" y="94" class="c">2 · Retención y espera</text>
+  <text x="40" y="118" class="c">3 · No apropiación</text>
+  <text x="40" y="142" class="c">4 · Espera circular</text>
+  <text x="40" y="180" class="l" fill="#d13c3c">Romper cualquiera evita el deadlock</text>
+  <circle cx="470" cy="100" r="30" fill="#0055a0"/><text x="470" y="105" text-anchor="middle" class="b">P1</text>
+  <circle cx="560" cy="200" r="30" fill="#0055a0"/><text x="560" y="205" text-anchor="middle" class="b">P2</text>
+  <circle cx="380" cy="200" r="30" fill="#0055a0"/><text x="380" y="205" text-anchor="middle" class="b">P3</text>
+  <path d="M 492 122 L 540 178" stroke="#d13c3c" stroke-width="2" marker-end="url(#a6)"/>
+  <path d="M 533 218 L 405 218" stroke="#d13c3c" stroke-width="2" marker-end="url(#a6)"/>
+  <path d="M 400 178 L 450 122" stroke="#d13c3c" stroke-width="2" marker-end="url(#a6)"/>
+  <text x="470" y="270" text-anchor="middle" class="l">espera circular: P1→P2→P3→P1</text>
+  <defs><marker id="a6" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><polygon points="0,0 10,5 0,10" fill="#d13c3c"/></marker></defs>
+  <text x="630" y="308" text-anchor="end" font="11px system-ui,sans-serif" fill="#666">[Fuente: TANENBAUM-MOS, cap. 6]</text>
+</svg>
+<hr>
+<h2>D7 · Memoria virtual: paginación y MMU</h2>
+<p><strong>Sección</strong>: §2.2 — Gestor de memoria <strong>Propósito</strong>: Mostrar la traducción de dirección lógica a física mediante la tabla de páginas.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" role="img" aria-label="Paginación: traducción de dirección lógica a física mediante la MMU y la tabla de páginas">
+  <style>.t{font:700 12px system-ui,sans-serif;fill:#0055a0}.b{font:600 11px system-ui,sans-serif;fill:#fff}.m{font:12px monospace;fill:#1a1a1a}.l{font:11px system-ui,sans-serif;fill:#444}</style>
+  <text x="90" y="40" text-anchor="middle" class="t">Memoria lógica</text>
+  <rect x="40" y="55" width="100" height="30" fill="#6ea3d2"/><text x="90" y="75" text-anchor="middle" class="b">Página 0</text>
+  <rect x="40" y="85" width="100" height="30" fill="#6ea3d2"/><text x="90" y="105" text-anchor="middle" class="b">Página 1</text>
+  <rect x="40" y="115" width="100" height="30" fill="#0055a0"/><text x="90" y="135" text-anchor="middle" class="b">Página 2</text>
+  <text x="320" y="40" text-anchor="middle" class="t">MMU + Tabla de páginas</text>
+  <rect x="250" y="60" width="140" height="120" rx="6" fill="#e8f0f8" stroke="#0055a0"/>
+  <text x="260" y="82" class="m">pág 0 → marco 3</text>
+  <text x="260" y="104" class="m">pág 1 → marco 7</text>
+  <text x="260" y="126" class="m" fill="#d13c3c">pág 2 → marco 5</text>
+  <text x="320" y="200" text-anchor="middle" class="l">dir. lógica = nº pág + desplazamiento</text>
+  <text x="560" y="40" text-anchor="middle" class="t">Memoria física</text>
+  <rect x="510" y="55" width="100" height="26" fill="#e8ecf0" stroke="#888"/><text x="620" y="73" class="l">marco 3</text>
+  <rect x="510" y="111" width="100" height="26" fill="#0055a0"/><text x="560" y="129" text-anchor="middle" class="b">marco 5</text>
+  <rect x="510" y="165" width="100" height="26" fill="#e8ecf0" stroke="#888"/><text x="620" y="183" class="l">marco 7</text>
+  <path d="M 140 130 L 248 120" stroke="#444" stroke-width="2" marker-end="url(#a7)"/>
+  <path d="M 390 126 L 508 124" stroke="#d13c3c" stroke-width="2" marker-end="url(#a7)"/>
+  <text x="40" y="250" class="l">La TLB cachea las traducciones recientes · página fija = marco (sin fragmentación externa)</text>
+  <text x="40" y="272" class="l" fill="#d13c3c">Si la página no está en RAM → fallo de página (se trae de disco/swap)</text>
+  <defs><marker id="a7" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><polygon points="0,0 10,5 0,10" fill="#444"/></marker></defs>
+  <text x="660" y="326" text-anchor="end" font="11px system-ui,sans-serif" fill="#666">[Fuente: SILBERSCHATZ-OS, cap. 9-10]</text>
+</svg>
+<hr>
+<h2>D8 · Arquitecturas del núcleo</h2>
+<p><strong>Sección</strong>: §1.3 — Arquitecturas del sistema operativo <strong>Propósito</strong>: Contrastar monolítico, microkernel e híbrido por lo que va en modo núcleo.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 340" role="img" aria-label="Comparación de arquitecturas monolítica, microkernel e híbrida">
+  <style>.t{font:700 13px system-ui,sans-serif;fill:#0055a0}.b{font:600 11px system-ui,sans-serif;fill:#fff}.l{font:10px system-ui,sans-serif;fill:#444}.u{fill:#6ea3d2}.k{fill:#0055a0}</style>
+  <text x="110" y="30" text-anchor="middle" class="t">Monolítico</text>
+  <rect x="30" y="45" width="160" height="30" class="u"/><text x="110" y="65" text-anchor="middle" class="b">Aplicaciones</text>
+  <rect x="30" y="80" width="160" height="120" class="k"/><text x="110" y="110" text-anchor="middle" class="b">Núcleo:</text>
+  <text x="110" y="130" text-anchor="middle" class="b">procesos+memoria</text><text x="110" y="148" text-anchor="middle" class="b">+ficheros+drivers</text><text x="110" y="166" text-anchor="middle" class="b">+red</text>
+  <text x="110" y="220" text-anchor="middle" class="l">Linux · rápido</text>
+
+  <text x="350" y="30" text-anchor="middle" class="t">Microkernel</text>
+  <rect x="270" y="45" width="160" height="30" class="u"/><text x="350" y="65" text-anchor="middle" class="b">Apps</text>
+  <rect x="270" y="80" width="46" height="30" class="u"/><rect x="320" y="80" width="46" height="30" class="u"/><rect x="370" y="80" width="60" height="30" class="u"/>
+  <text x="293" y="100" text-anchor="middle" class="b" font-size="9">ficheros</text><text x="343" y="100" text-anchor="middle" class="b" font-size="9">drivers</text><text x="400" y="100" text-anchor="middle" class="b" font-size="9">red</text>
+  <rect x="270" y="150" width="160" height="50" class="k"/><text x="350" y="180" text-anchor="middle" class="b">Micronúcleo (mínimo)</text>
+  <text x="350" y="220" text-anchor="middle" class="l">MINIX/QNX · robusto</text>
+
+  <text x="590" y="30" text-anchor="middle" class="t">Híbrido</text>
+  <rect x="510" y="45" width="160" height="30" class="u"/><text x="590" y="65" text-anchor="middle" class="b">Apps + subsistemas</text>
+  <rect x="510" y="80" width="160" height="120" class="k"/><text x="590" y="120" text-anchor="middle" class="b">Núcleo amplio</text><text x="590" y="140" text-anchor="middle" class="b">+ HAL</text>
+  <text x="590" y="220" text-anchor="middle" class="l">Windows NT / macOS</text>
+  <text x="30" y="270" class="l">Azul oscuro = modo núcleo · Azul claro = modo usuario</text>
+  <text x="690" y="328" text-anchor="end" font="11px system-ui,sans-serif" fill="#666">[Fuente: TANENBAUM-MOS, cap. 1]</text>
+</svg>
+<hr>
+<h2>D9 · Arquitectura del núcleo Windows NT</h2>
+<p><strong>Sección</strong>: §3.2 — El núcleo <strong>Propósito</strong>: Capas de modo usuario y modo núcleo, con la HAL.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 340" role="img" aria-label="Arquitectura por capas del núcleo Windows NT">
+  <style>.t{font:700 12px system-ui,sans-serif;fill:#0055a0}.b{font:600 12px system-ui,sans-serif;fill:#fff}.l{font:11px system-ui,sans-serif;fill:#444}</style>
+  <text x="50" y="40" class="t">Modo usuario</text>
+  <rect x="50" y="50" width="560" height="40" rx="4" fill="#6ea3d2"/><text x="330" y="75" text-anchor="middle" class="b">Aplicaciones · Subsistema Win32 · Servicios</text>
+  <text x="50" y="125" class="t">Modo núcleo</text>
+  <rect x="50" y="135" width="560" height="36" rx="4" fill="#0055a0"/><text x="330" y="158" text-anchor="middle" class="b">Executive (gestores de procesos, memoria, E/S, seguridad)</text>
+  <rect x="50" y="175" width="270" height="36" rx="4" fill="#003d73"/><text x="185" y="198" text-anchor="middle" class="b">Kernel (planificación, sincronización)</text>
+  <rect x="340" y="175" width="270" height="36" rx="4" fill="#003d73"/><text x="475" y="198" text-anchor="middle" class="b">Drivers de dispositivo</text>
+  <rect x="50" y="215" width="560" height="36" rx="4" fill="#e89822"/><text x="330" y="238" text-anchor="middle" class="b">HAL (Hardware Abstraction Layer)</text>
+  <rect x="50" y="255" width="560" height="36" rx="4" fill="#2d3748"/><text x="330" y="278" text-anchor="middle" class="b">Hardware</text>
+  <text x="650" y="328" text-anchor="end" font="11px system-ui,sans-serif" fill="#666">[Fuente: WININTERNALS]</text>
+</svg>
+<hr>
+<h2>D10 · Jerarquía de ficheros de Linux (FHS)</h2>
+<p><strong>Sección</strong>: §4.4 — Sistemas de ficheros y jerarquía <strong>Propósito</strong>: Mostrar la raíz única y los directorios principales del FHS.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 340" role="img" aria-label="Árbol de directorios de Linux según el FHS desde la raíz">
+  <style>.n{fill:#0055a0}.b{font:700 12px monospace;fill:#fff}.l{font:11px system-ui,sans-serif;fill:#444}</style>
+  <rect x="300" y="40" width="60" height="32" rx="4" class="n"/><text x="330" y="62" text-anchor="middle" class="b">/</text>
+  <g>
+    <line x1="330" y1="72" x2="80" y2="120" stroke="#888"/><line x1="330" y1="72" x2="200" y2="120" stroke="#888"/><line x1="330" y1="72" x2="320" y2="120" stroke="#888"/><line x1="330" y1="72" x2="440" y2="120" stroke="#888"/><line x1="330" y1="72" x2="560" y2="120" stroke="#888"/>
+  </g>
+  <g font="700 12px monospace" fill="#fff">
+    <rect x="45" y="120" width="70" height="30" rx="4" class="n"/><text x="80" y="140" text-anchor="middle">/bin</text>
+    <rect x="160" y="120" width="80" height="30" rx="4" class="n"/><text x="200" y="140" text-anchor="middle">/etc</text>
+    <rect x="280" y="120" width="80" height="30" rx="4" class="n"/><text x="320" y="140" text-anchor="middle">/home</text>
+    <rect x="400" y="120" width="80" height="30" rx="4" class="n"/><text x="440" y="140" text-anchor="middle">/var</text>
+    <rect x="520" y="120" width="80" height="30" rx="4" class="n"/><text x="560" y="140" text-anchor="middle">/dev</text>
+  </g>
+  <g class="l">
+    <text x="80" y="172" text-anchor="middle">binarios</text>
+    <text x="200" y="172" text-anchor="middle">configuración</text>
+    <text x="320" y="172" text-anchor="middle">usuarios</text>
+    <text x="440" y="172" text-anchor="middle">logs/datos</text>
+    <text x="560" y="172" text-anchor="middle">dispositivos</text>
+  </g>
+  <text x="40" y="230" class="l">Raíz única: no hay letras de unidad (C:, D:). Los discos se MONTAN en directorios.</text>
+  <text x="40" y="252" class="l">Otros: /proc y /sys (kernel), /tmp (temporales), /boot (arranque), /mnt y /media (montajes).</text>
+  <text x="650" y="328" text-anchor="end" font="11px system-ui,sans-serif" fill="#666">[Fuente: FHS 3.0]</text>
+</svg>
+<hr>
+<h2>D11 · Arquitectura de Android</h2>
+<p><strong>Sección</strong>: §5.2 — Android <strong>Propósito</strong>: Capas desde el kernel Linux hasta las aplicaciones.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 360" role="img" aria-label="Arquitectura por capas de Android sobre el kernel Linux">
+  <style>.b{font:600 12px system-ui,sans-serif;fill:#fff}.l{font:11px system-ui,sans-serif;fill:#444}</style>
+  <rect x="80" y="40" width="500" height="40" rx="4" fill="#6ea3d2"/><text x="330" y="65" text-anchor="middle" class="b">Aplicaciones (Play Store)</text>
+  <rect x="80" y="90" width="500" height="40" rx="4" fill="#3378b9"/><text x="330" y="115" text-anchor="middle" class="b">Framework de aplicaciones (servicios del sistema)</text>
+  <rect x="80" y="140" width="240" height="40" rx="4" fill="#0055a0"/><text x="200" y="165" text-anchor="middle" class="b">Bibliotecas nativas (C/C++)</text>
+  <rect x="340" y="140" width="240" height="40" rx="4" fill="#0055a0"/><text x="460" y="165" text-anchor="middle" class="b">ART (Android Runtime)</text>
+  <rect x="80" y="190" width="500" height="36" rx="4" fill="#e89822"/><text x="330" y="213" text-anchor="middle" class="b">HAL (Hardware Abstraction Layer)</text>
+  <rect x="80" y="236" width="500" height="40" rx="4" fill="#003d73"/><text x="330" y="261" text-anchor="middle" class="b">Kernel Linux (drivers, procesos, memoria, energía) · SELinux</text>
+  <text x="80" y="305" class="l">Cada app: sandbox con UID propio · permisos en tiempo de ejecución · código abierto (AOSP)</text>
+  <text x="650" y="348" text-anchor="end" font="11px system-ui,sans-serif" fill="#666">[Fuente: AOSP · ANDROID-SEC]</text>
+</svg>
+<hr>
+<h2>D12 · Android vs iOS</h2>
+<p><strong>Sección</strong>: §5.4 — Comparativa <strong>Propósito</strong>: Contraste de base, modelo y seguridad de los dos SO móviles.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img" aria-label="Comparación entre Android e iOS">
+  <style>.t{font:700 14px system-ui,sans-serif;fill:#fff}.h{font:700 12px system-ui,sans-serif;fill:#0055a0}.c{font:12px system-ui,sans-serif;fill:#1a1a1a}</style>
+  <rect x="40" y="40" width="290" height="240" rx="8" fill="#2d8659"/>
+  <rect x="350" y="40" width="290" height="240" rx="8" fill="#003d73"/>
+  <text x="185" y="70" text-anchor="middle" class="t">ANDROID</text>
+  <text x="495" y="70" text-anchor="middle" class="t">iOS</text>
+  <g fill="#fff" font="12px system-ui,sans-serif">
+    <text x="60" y="110">Base: kernel Linux</text>
+    <text x="60" y="140">Abierto (AOSP), multifabricante</text>
+    <text x="60" y="170">Apps: Play + alternativas</text>
+    <text x="60" y="200">Sandbox por UID</text>
+    <text x="60" y="230">SELinux</text>
+    <text x="60" y="260">Permisos en tiempo de ejecución</text>
+    <text x="370" y="110">Base: Darwin/XNU (Mach+BSD)</text>
+    <text x="370" y="140">Cerrado, solo hardware Apple</text>
+    <text x="370" y="170">Apps: solo App Store</text>
+    <text x="370" y="200">Sandbox + arranque seguro</text>
+    <text x="370" y="230">Secure Enclave (biometría)</text>
+    <text x="370" y="260">Permisos en tiempo de ejecución</text>
+  </g>
+  <text x="670" y="308" text-anchor="end" font="11px system-ui,sans-serif" fill="#666">[Fuente: AOSP · APPLE-PSEC]</text>
+</svg></section><section id="tab-test" class="tab-content">
+<div class="test-bar">
+  <div class="kpi">Respondidas<b id="s-resp">0</b></div>
+  <div class="kpi">Aciertos<b id="s-correct">0</b></div>
+  <div class="kpi">Fallos<b id="s-wrong">0</b></div>
+  <div class="kpi">Nota (−1/3)<b id="s-score">0.00</b></div>
+  <button class="btn-c" onclick="correctAll()">Corregir todo</button>
+  <button class="btn-r" onclick="resetTest()">Reiniciar</button>
+</div>
+<div id="test-container"></div>
+</section><section id="tab-casos" class="tab-content"><hr>
+<h2>Caso 1 — Gestión del parque de puestos de trabajo (Windows)</h2>
+<h3>Enunciado</h3>
+<p>El Ayuntamiento dispone de varios miles de puestos de trabajo con <strong>Windows</strong>. Se requiere: autenticar a cada empleado de forma centralizada, aplicar de manera uniforme la configuración de seguridad (bloqueo de pantalla, cifrado de disco, ventana de actualizaciones), restringir los privilegios de administrador local y mantener el sistema parcheado. Como técnico TIC, debe proponer la arquitectura de gestión.</p>
+<h3>Cuestiones</h3>
+<p><strong>Cuestión 1 — Autenticación y gestión centralizada (3 puntos).</strong> ¿Qué servicio de Windows usaría para centralizar la autenticación y la administración de los puestos, y qué protocolo de autenticación emplea?</p>
+<p><strong>Cuestión 2 — Configuración uniforme (3 puntos).</strong> ¿Mediante qué mecanismo aplicaría la misma política de seguridad (bloqueo, cifrado, restricciones) a todos los puestos del dominio?</p>
+<p><strong>Cuestión 3 — Privilegios y actualizaciones (2 puntos).</strong> ¿Cómo limitaría que los usuarios instalen software o cambien la configuración del sistema, y cómo distribuiría los parches de seguridad de forma controlada?</p>
+<p><strong>Cuestión 4 — Cifrado (2 puntos).</strong> Para proteger los datos ante el robo físico de un portátil, ¿qué tecnología de Windows aplicaría y de qué se apoya?</p>
+<h3>Solución orientativa</h3>
+<ul><li><strong>C1</strong>: <strong>Active Directory</strong> (AD), que centraliza usuarios, equipos y autenticación mediante el protocolo <strong>Kerberos</strong>, organizando los recursos en un <strong>dominio</strong>. <em>(§3.6)</em></li><li><strong>C2</strong>: <strong>políticas de grupo (GPO)</strong> aplicadas desde AD: imponen de forma centralizada el bloqueo de pantalla, el cifrado, las restricciones de software y la ventana de actualizaciones a todos los puestos del dominio, conforme a las guías <strong>CCN-STIC</strong>. <em>(§3.6)</em></li><li><strong>C3</strong>: aplicando el <strong>mínimo privilegio</strong> (los usuarios sin derechos de administrador local; <strong>UAC</strong> activo) y centralizando el parcheado con <strong>WSUS</strong> o <strong>Intune</strong> para aprobar y distribuir las actualizaciones de forma controlada. <em>(§2.5, §3.6)</em></li><li><strong>C4</strong>: <strong>BitLocker</strong> (cifrado de disco completo), apoyado en el chip <strong>TPM</strong>: aunque roben el portátil, sin las credenciales el disco es ilegible. <em>(§3.6)</em></li></ul>
+<h3>Criterios de evaluación</h3>
+<table><thead><tr><th>Aspecto</th><th>Puntos</th></tr></thead><tbody><tr><td>Identifica Active Directory y el protocolo Kerberos</td><td>3</td></tr><tr><td>Propone GPO para la configuración uniforme</td><td>3</td></tr><tr><td>Aplica mínimo privilegio/UAC y parcheado centralizado (WSUS/Intune)</td><td>2</td></tr><tr><td>Propone BitLocker apoyado en TPM</td><td>2</td></tr></tbody></table>
+<hr>
+<h2>Caso 2 — Diagnóstico de un servidor Linux de la sede electrónica</h2>
+<h3>Enunciado</h3>
+<p>Un servidor <strong>Linux</strong> que aloja un servicio de la sede electrónica responde con lentitud. El técnico debe diagnosticar si el problema es de <strong>procesos</strong> (CPU), de <strong>memoria</strong> o de un <strong>servicio</strong> caído, usando la línea de comandos, y conocer los conceptos del SO implicados.</p>
+<h3>Cuestiones</h3>
+<p><strong>Cuestión 1 — Procesos y CPU (3 puntos).</strong> ¿Qué comando usaría para ver en tiempo real los procesos que más CPU consumen? Si un proceso monopoliza la CPU, ¿qué concepto de planificación explica que los demás se ralenticen, y cómo reparte la CPU un SO de tiempo compartido?</p>
+<p><strong>Cuestión 2 — Memoria (3 puntos).</strong> El servidor tiene poca RAM libre y mucho uso de <em>swap</em>. Explique qué es la memoria virtual y qué fenómeno degrada el rendimiento cuando hay demasiados fallos de página por falta de RAM.</p>
+<p><strong>Cuestión 3 — Servicios (2 puntos).</strong> ¿Qué componente gestiona el arranque y los servicios en Linux moderno (PID 1) y con qué comando comprobaría y reiniciaría el servicio web?</p>
+<p><strong>Cuestión 4 — Permisos (2 puntos).</strong> El técnico necesita ejecutar una acción administrativa puntual sin trabajar permanentemente como root. ¿Qué comando emplea y qué principio de seguridad respeta?</p>
+<h3>Solución orientativa</h3>
+<ul><li><strong>C1</strong>: <code>top</code> (o <code>htop</code>/<code>ps aux --sort=-%cpu</code>) muestra los procesos por consumo de CPU. Si uno la monopoliza, los demás esperan en la cola de listos; un SO de <strong>tiempo compartido</strong> reparte la CPU por turnos con <strong>Round-Robin</strong> (quantum), evitando que un proceso la acapare. <em>(§2.1)</em></li><li><strong>C2</strong>: la <strong>memoria virtual</strong> da a cada proceso un espacio lógico mayor que la RAM, usando disco (<strong>swap</strong>) como respaldo; cuando faltan marcos y se disparan los <strong>fallos de página</strong>, el sistema entra en <strong>hiperpaginación (thrashing)</strong> y el rendimiento se desploma. La solución suele ser ampliar RAM o reducir la carga. <em>(§2.2)</em></li><li><strong>C3</strong>: <strong>systemd</strong> (PID 1) gestiona los servicios; se comprueba con <code>systemctl status apache2</code> y se reinicia con <code>systemctl restart apache2</code>; los registros, con <code>journalctl</code>. <em>(§4.3)</em></li><li><strong>C4</strong>: <strong><code>sudo</code></strong>, que ejecuta la orden con privilegios elevados de forma controlada y auditada, respetando el <strong>mínimo privilegio</strong> (no trabajar siempre como root). <em>(§4.6)</em></li></ul>
+<h3>Criterios de evaluación</h3>
+<table><thead><tr><th>Aspecto</th><th>Puntos</th></tr></thead><tbody><tr><td>Usa top/ps y explica el reparto de CPU (Round-Robin, tiempo compartido)</td><td>3</td></tr><tr><td>Define memoria virtual y el thrashing por fallos de página</td><td>3</td></tr><tr><td>Identifica systemd y los comandos systemctl/journalctl</td><td>2</td></tr><tr><td>Propone sudo y el principio de mínimo privilegio</td><td>2</td></tr></tbody></table>
+<hr>
+<h2>Caso 3 — Dispositivos móviles corporativos</h2>
+<h3>Enunciado</h3>
+<p>El Ayuntamiento dota a los inspectores de la vía pública de <strong>tabletas y móviles</strong> (Android e iOS) con aplicaciones municipales que manejan datos de ciudadanos. Se exige proteger la información, controlar las apps instaladas y poder actuar si se pierde un dispositivo.</p>
+<h3>Cuestiones</h3>
+<p><strong>Cuestión 1 — Aislamiento de apps (2 puntos).</strong> Explique el mecanismo por el que, tanto en Android como en iOS, una app no puede acceder a los datos de otra, y cómo se controla su acceso a recursos sensibles.</p>
+<p><strong>Cuestión 2 — Diferencias de plataforma (3 puntos).</strong> Indique en qué núcleo se basa cada uno (Android e iOS) y una diferencia clave en su modelo de distribución de aplicaciones.</p>
+<p><strong>Cuestión 3 — Gestión centralizada (3 puntos).</strong> ¿Qué tipo de solución usaría para administrar de forma centralizada el cifrado, las políticas, la distribución de apps y el borrado remoto de los dispositivos?</p>
+<p><strong>Cuestión 4 — Pérdida de un dispositivo (2 puntos).</strong> Un inspector pierde una tableta con datos de ciudadanos. ¿Qué medida técnica permite proteger la información, y qué normativa lo exige?</p>
+<h3>Solución orientativa</h3>
+<ul><li><strong>C1</strong>: el <strong>sandboxing</strong> aísla cada aplicación (en Android, con un <strong>UID</strong> Linux propio; en iOS, con el sandbox del sistema), de modo que solo accede a sus datos; el acceso a recursos sensibles (cámara, ubicación, contactos) se concede mediante <strong>permisos por app</strong>, en Android revocables en tiempo de ejecución. <em>(§5.1, §5.2, §5.3)</em></li><li><strong>C2</strong>: <strong>Android</strong> se basa en el <strong>kernel Linux</strong> y es abierto (AOSP), con apps de Play Store y tiendas alternativas; <strong>iOS</strong> se basa en <strong>Darwin/XNU</strong> (Unix) y es cerrado, con apps <strong>solo</strong> del App Store. <em>(§5.2, §5.3, §5.4)</em></li><li><strong>C3</strong>: una solución <strong>MDM (Mobile Device Management)</strong>: inscribe los dispositivos y aplica de forma centralizada el cifrado, el PIN, las restricciones, la distribución de las apps municipales y la separación del perfil corporativo. <em>(§5.4)</em></li><li><strong>C4</strong>: el <strong>borrado remoto</strong> desde la plataforma MDM (además del cifrado del dispositivo) protege los datos del ciudadano; lo exigen el <strong>ENS</strong> y la normativa de <strong>protección de datos</strong>. <em>(§5.4 [ENS-RD311])</em></li></ul>
+<h3>Criterios de evaluación</h3>
+<table><thead><tr><th>Aspecto</th><th>Puntos</th></tr></thead><tbody><tr><td>Explica el sandboxing y los permisos por app</td><td>2</td></tr><tr><td>Indica los núcleos (Linux/Darwin) y la diferencia de tiendas</td><td>3</td></tr><tr><td>Propone una solución MDM con sus funciones</td><td>3</td></tr><tr><td>Propone borrado remoto + cifrado y cita ENS/protección de datos</td><td>2</td></tr></tbody></table>
+<hr>
+<h2>Nota pedagógica</h2>
+<p>Los tres casos recorren los SO en el entorno real del Ayuntamiento: el <strong>Caso 1</strong> aplica <strong>Windows</strong> y su gestión centralizada (AD, GPO, BitLocker); el <strong>Caso 2</strong>, los <strong>componentes del SO</strong> (procesos, planificación, memoria virtual, servicios) sobre <strong>Linux</strong> y su línea de comandos; y el <strong>Caso 3</strong>, los <strong>sistemas móviles</strong> (Android/iOS, sandboxing, MDM). Todos enlazan con los requisitos de <strong>seguridad (ENS, CCN-STIC)</strong> del sector público y con la parte práctica del examen del Grupo II.</p></section><section id="tab-validacion" class="tab-content"><hr>
+<h2>1. Cobertura del temario oficial</h2>
+<ul><li>[ ] <strong>Concepto y características</strong>: definición, características (multitarea/usuario/proceso/hilo), arquitecturas, tipologías, generaciones — §1</li><li>[ ] <strong>Componentes</strong>: gestor de procesos, memoria, E/S, ficheros, seguridad, interfaz — §2</li><li>[ ] <strong>Sistemas Windows</strong>: historia, núcleo NT, PowerShell, ficheros, GUI, seguridad, ediciones — §3</li><li>[ ] <strong>Sistemas Unix y Linux</strong>: UNIX/POSIX, kernel, shell, ficheros/FHS, GUI, seguridad, distribuciones — §4</li><li>[ ] <strong>Sistemas móviles</strong>: factores diferenciadores, Android, iOS, MDM — §5</li></ul>
+<h2>2. Contenido teórico</h2>
+<ul><li>[ ] El nivel de profundidad es adecuado para C1</li><li>[ ] Los conceptos de planificación, concurrencia, interbloqueo y memoria virtual son correctos</li><li>[ ] Los datos históricos (UNIX 1969, Linux 1991, iOS 2007, Android 2008) son correctos</li><li>[ ] Frontera clara con el Tema 27 (administración del SO) — aquí características/elementos, allí administración</li><li>[ ] Los ejemplos Ayto Madrid (parque de puestos, servidores, móviles) son verosímiles</li></ul>
+<h2>3. Fuentes</h2>
+<ul><li>[ ] Todas las afirmaciones técnicas están respaldadas por fuente Tier 1</li><li>[ ] Las referencias inline se corresponden con <code>tema-14-fuentes.md</code></li><li>[ ] Vigencia normativa: ENS (RD 311/2022) y guías CCN-STIC</li></ul>
+<h2>4. Test (60 preguntas)</h2>
+<ul><li>[ ] Cada pregunta tiene una sola respuesta correcta e inequívoca</li><li>[ ] Los distractores (A/B/C) son plausibles</li><li>[ ] La distribución de la opción correcta entre A/B/C está equilibrada (20/20/20 tras QA)</li><li>[ ] Las explicaciones y referencias de cada respuesta son correctas</li></ul>
+<h2>5. Casos prácticos (3)</h2>
+<ul><li>[ ] Realistas y propios del Ayuntamiento de Madrid (puestos Windows, servidores Linux, móviles)</li><li>[ ] Soluciones orientativas técnicamente correctas</li><li>[ ] La puntuación de cada caso suma 10 puntos</li></ul>
+<h2>6. Diagramas (12 SVG)</h2>
+<ul><li>[ ] Cada diagrama es correcto y legible (también impreso en B/N)</li><li>[ ] Accesibilidad: todos tienen <code>role="img"</code> y <code>aria-label</code></li></ul>
+<h2>7. Referencias cruzadas a otros temas</h2>
+<ul><li>[ ] Validadas contra BOAM 10.032 (T11, T13, T27, T28, T31, T32)</li><li>[ ] Ninguna referencia cruzada cita un enunciado de tema incorrecto</li></ul>
+<h2>8. Calidad editorial</h2>
+<ul><li>[ ] Ortografía verificada (tildes y ñ) — sin diacríticos perdidos</li><li>[ ] Coherencia de versión (v1.0) en title, badges, banner y footer del <code>index.html</code></li><li>[ ] El <code>index.html</code> abre, navega entre pestañas y el motor de test funciona</li></ul>
+<hr>
+<h2>Observaciones abiertas</h2>
+<p>_(Espacio para anotaciones de María, Ana y la revisión IAM.)_</p></section><section id="tab-fuentes" class="tab-content"><hr>
+<h2>Fuentes Tier 1 (primarias)</h2>
+<h3>Teoría general de sistemas operativos</h3>
+<table><thead><tr><th>ID</th><th>Título</th><th>Autor / Origen</th><th>Edición / Año</th><th>Secciones usadas</th><th>Referencia</th></tr></thead><tbody><tr><td>SILBERSCHATZ-OS</td><td>Operating System Concepts</td><td>Silberschatz, Galvin, Gagne</td><td>10.ª ed., Wiley, 2018</td><td>Estructura del SO, procesos e hilos, planificación, sincronización, interbloqueo, memoria, memoria virtual, E/S, sistemas de ficheros (cap. 1-15)</td><td>ISBN 978-1118063330</td></tr><tr><td>TANENBAUM-MOS</td><td>Modern Operating Systems</td><td>Andrew Tanenbaum, Herbert Bos</td><td>4.ª ed., Pearson, 2014</td><td>Procesos e hilos, gestión de memoria, E/S, interbloqueos, casos Windows/Linux/Android (cap. 1-11)</td><td>ISBN 978-0133591620</td></tr><tr><td>STALLINGS-OS</td><td>Operating Systems: Internals and Design Principles</td><td>William Stallings</td><td>9.ª ed., Pearson, 2017</td><td>Arquitectura, planificación, concurrencia, memoria virtual, seguridad</td><td>ISBN 978-0134670959</td></tr><tr><td>POSIX</td><td>IEEE Std 1003.1 (POSIX.1-2017) — Base Specifications</td><td>IEEE / The Open Group</td><td>2018 (Issue 7)</td><td>Norma de portabilidad Unix: API de sistema, shell, utilidades, hilos POSIX</td><td>pubs.opengroup.org/onlinepubs/9699919799</td></tr></tbody></table>
+<h3>Windows</h3>
+<table><thead><tr><th>ID</th><th>Título</th><th>Autor / Origen</th><th>Edición / Año</th><th>Secciones usadas</th><th>Referencia</th></tr></thead><tbody><tr><td>WININTERNALS</td><td>Windows Internals, Part 1</td><td>Russinovich, Solomon, Ionescu, Yosifovich</td><td>7.ª ed., Microsoft Press, 2017</td><td>Arquitectura NT, modo núcleo/usuario, procesos, HAL, registro</td><td>ISBN 978-0735684188</td></tr><tr><td>MS-NTFS</td><td>NTFS / ReFS overview</td><td>Microsoft Learn</td><td>2024</td><td>Sistemas de ficheros de Windows, MFT, journaling, ACL</td><td>learn.microsoft.com/windows-server/storage</td></tr><tr><td>MS-PWSH</td><td>PowerShell Documentation</td><td>Microsoft Learn</td><td>2024</td><td>Shell y automatización de Windows</td><td>learn.microsoft.com/powershell</td></tr><tr><td>MS-WINSEC</td><td>Windows security (UAC, Defender, BitLocker, Windows Update)</td><td>Microsoft Learn</td><td>2024</td><td>Seguridad y actualizaciones de Windows</td><td>learn.microsoft.com/windows/security</td></tr><tr><td>MS-AD</td><td>Active Directory Domain Services</td><td>Microsoft Learn</td><td>2024</td><td>Directorio, autenticación Kerberos, GPO</td><td>learn.microsoft.com/windows-server/identity</td></tr></tbody></table>
+<h3>Unix / Linux</h3>
+<table><thead><tr><th>ID</th><th>Título</th><th>Autor / Origen</th><th>Edición / Año</th><th>Secciones usadas</th><th>Referencia</th></tr></thead><tbody><tr><td>LOVE-LKD</td><td>Linux Kernel Development</td><td>Robert Love</td><td>3.ª ed., Addison-Wesley, 2010</td><td>Arquitectura del kernel Linux, módulos, planificador, gestión de memoria</td><td>ISBN 978-0672329463</td></tr><tr><td>BOVET-CESATI</td><td>Understanding the Linux Kernel</td><td>Bovet, Cesati</td><td>3.ª ed., O'Reilly, 2005</td><td>Internals del kernel, procesos, memoria, VFS</td><td>ISBN 978-0596005658</td></tr><tr><td>KERNEL-DOC</td><td>The Linux Kernel documentation</td><td>kernel.org</td><td>2024</td><td>Módulos cargables, subsistemas, sistemas de ficheros</td><td>kernel.org/doc/html/latest</td></tr><tr><td>FHS</td><td>Filesystem Hierarchy Standard 3.0</td><td>Linux Foundation</td><td>2015</td><td>Jerarquía de directorios de Linux (/bin, /etc, /var…)</td><td>refspecs.linuxfoundation.org/FHS_3.0</td></tr><tr><td>GNU-BASH</td><td>GNU Bash Reference Manual</td><td>Free Software Foundation</td><td>2024</td><td>Shell Bash, scripting</td><td>gnu.org/software/bash/manual</td></tr><tr><td>GPL</td><td>GNU General Public License v3</td><td>Free Software Foundation</td><td>2007</td><td>Modelo de licencia del software libre</td><td>gnu.org/licenses/gpl-3.0</td></tr></tbody></table>
+<h3>Sistemas móviles</h3>
+<table><thead><tr><th>ID</th><th>Título</th><th>Autor / Origen</th><th>Edición / Año</th><th>Secciones usadas</th><th>Referencia</th></tr></thead><tbody><tr><td>AOSP</td><td>Android Open Source Project — Architecture</td><td>Google</td><td>2024</td><td>Arquitectura Android (kernel Linux, ART, framework), modelo de permisos</td><td>source.android.com/docs/core/architecture</td></tr><tr><td>ANDROID-SEC</td><td>Android Security Model / Application Sandbox</td><td>Google</td><td>2024</td><td>Sandboxing, permisos en tiempo de ejecución, SELinux en Android</td><td>source.android.com/docs/security</td></tr><tr><td>APPLE-PSEC</td><td>Apple Platform Security Guide</td><td>Apple Inc.</td><td>2024</td><td>Arquitectura iOS, Secure Enclave, sandboxing, cifrado</td><td>support.apple.com/guide/security</td></tr><tr><td>APPLE-DARWIN</td><td>Darwin / XNU Kernel</td><td>Apple Inc. (open source)</td><td>2024</td><td>Base Unix/BSD de iOS y macOS (XNU = Mach + BSD)</td><td>opensource.apple.com</td></tr></tbody></table>
+<h3>Normativa aplicable (sector público)</h3>
+<table><thead><tr><th>ID</th><th>Título</th><th>Origen</th><th>Año</th><th>Uso</th></tr></thead><tbody><tr><td>ENS-RD311</td><td>Esquema Nacional de Seguridad (Real Decreto 311/2022)</td><td>BOE</td><td>2022</td><td>Requisitos de seguridad, control de acceso y actualización de los sistemas (§2.5, §3.6, §4.6)</td><td>boe.es/buscar/doc.php?id=BOE-A-2022-7191</td></tr><tr><td>CCN-STIC</td><td>Guías CCN-STIC de seguridad (series 500/600 Windows, Linux, móviles)</td><td>CCN-CERT</td><td>vigentes</td><td>Bastionado (hardening) de sistemas operativos en la AAPP</td><td>ccn-cert.cni.es</td></tr><tr><td>ENI-RD4-2010</td><td>Esquema Nacional de Interoperabilidad (Real Decreto 4/2010)</td><td>BOE</td><td>2010</td><td>Uso de estándares abiertos (relevante para software libre, §4.7)</td><td>boe.es/eli/es/rd/2010/01/08/4</td></tr></tbody></table>
+<hr>
+<h2>Fuentes Tier 2 (secundarias — contraste y referencia rápida)</h2>
+<table><thead><tr><th>ID</th><th>Título</th><th>Origen</th><th>Uso</th></tr></thead><tbody><tr><td>DEBIAN-DOC</td><td>Debian Reference / Ubuntu Docs</td><td>Debian / Canonical</td><td>Distribuciones, gestores de paquetes (APT)</td></tr><tr><td>RHEL-DOC</td><td>Red Hat Enterprise Linux Documentation</td><td>Red Hat</td><td>Distribución empresarial, RPM/DNF, SELinux</td></tr><tr><td>WAYLAND-DOC</td><td>Wayland / X.Org documentation</td><td>freedesktop.org</td><td>Servidores gráficos de Linux</td></tr><tr><td>DATOS-MADRID</td><td>Portal de datos abiertos y sede del Ayuntamiento de Madrid</td><td>Ayto. Madrid</td><td>Contexto real (parque informático municipal) para los casos prácticos</td><td>datos.madrid.es</td></tr></tbody></table>
+<hr>
+<h2>Fuentes Tier 3 — NO utilizadas como cita</h2>
+<ul><li>Wikipedia (consultada para orientación, NO citada como fuente).</li><li>Blogs técnicos, Medium, foros, Stack Overflow.</li><li>Contenido generado por IA sin fuente verificable.</li><li>Prensa tecnológica de consumo (Xataka, etc.).</li></ul>
+<hr>
+<h2>Notas de validación</h2>
+<ul><li>[ ] María/Ana revisa correspondencia contenido ↔ fuentes Tier 1.</li><li>[ ] Verificar vigencia del ENS (RD 311/2022) y de las guías CCN-STIC citadas.</li><li>[ ] Confirmar datos históricos (fechas de Windows, UNIX, Linux 1991, Android 2008, iOS 2007).</li><li>[ ] Validar que el nivel (arquitecturas de núcleo, planificación, memoria virtual) es adecuado para C1.</li><li>[ ] Revisar la frontera con el Tema 27 (Administración del SO) para no solapar: aquí características y elementos; allí, administración/mantenimiento.</li><li>[ ] Revisar refs cruzadas a otros temas vs BOAM 10.032 (ver changelog).</li></ul></section>
+<div class="footer">ETRIVIUM · Material formativo TIC C1 · IAM Ayuntamiento de Madrid · Expediente 300_2026_00147<br>Tema 14 · v1.0 · 2026-06-11 · Generado desde los .md (sincronizado)</div>
+</div>
+<script>
+const questions = [
+{
+"q": "Las dos visiones complementarias de un sistema operativo son:",
+"opts": [
+"Compilador y enlazador",
+"Máquina extendida y gestor de recursos",
+"Hardware y firmware"
+],
+"correct": 1,
+"ref": "§1.1 [SILBERSCHATZ-OS]",
+"expl": "El SO es **máquina extendida** (oculta el hardware) y **gestor de recursos** (reparte CPU, memoria y dispositivos)."
+},
+{
+"q": "El mecanismo por el que una aplicación en modo usuario solicita un servicio al núcleo es:",
+"opts": [
+"La interrupción de reloj",
+"El cambio de contexto",
+"La llamada al sistema (syscall)"
+],
+"correct": 2,
+"ref": "§1.1 [STALLINGS-OS]",
+"expl": "La **syscall** provoca un cambio controlado (trap) de modo usuario a modo núcleo para solicitar un servicio."
+},
+{
+"q": "¿Qué se ejecuta en modo núcleo (privilegiado)?",
+"opts": [
+"Solo las aplicaciones de usuario",
+"Únicamente el navegador web",
+"El sistema operativo, con acceso total al hardware"
+],
+"correct": 2,
+"ref": "§1.1",
+"expl": "El SO se ejecuta en **modo núcleo** con acceso total; las aplicaciones, en modo usuario restringido."
+},
+{
+"q": "La multitarea apropiativa (preemptiva) se caracteriza por:",
+"opts": [
+"El SO retira la CPU al proceso mediante interrupciones de reloj",
+"Cada proceso cede la CPU voluntariamente",
+"Solo puede ejecutarse un proceso a la vez en todo el sistema"
+],
+"correct": 0,
+"ref": "§1.2",
+"expl": "En la apropiativa, **el SO retira la CPU**; en la cooperativa, el proceso la cede voluntariamente (un proceso colgado bloquearía el sistema)."
+},
+{
+"q": "¿Cuál de estos conceptos implica varias CPU o núcleos físicos ejecutando en paralelo?",
+"opts": [
+"Multitarea",
+"Multiproceso",
+"Multihilo"
+],
+"correct": 1,
+"ref": "§1.2",
+"expl": "**Multiproceso** = varias CPU/núcleos en paralelo. Multitarea = procesos alternándose (aunque haya 1 CPU); multihilo = hilos dentro de un proceso."
+},
+{
+"q": "Una arquitectura de SO en la que el núcleo es mínimo y los servicios (ficheros, drivers) corren en modo usuario es:",
+"opts": [
+"Monolítica",
+"Por lotes",
+"Microkernel"
+],
+"correct": 2,
+"ref": "§1.3 [TANENBAUM-MOS]",
+"expl": "El **microkernel** reduce el núcleo al mínimo y ejecuta los servicios en modo usuario (más robusto, más lento por mensajería). Ej.: MINIX, QNX."
+},
+{
+"q": "El núcleo de Linux es:",
+"opts": [
+"Microkernel puro",
+"Monolítico modular",
+"Sin núcleo"
+],
+"correct": 1,
+"ref": "§1.3, §4.2",
+"expl": "Linux es **monolítico** (todo en el núcleo, rápido) pero **modular** (carga módulos en caliente)."
+},
+{
+"q": "¿Qué arquitectura de núcleo usan Windows NT y macOS?",
+"opts": [
+"Microkernel puro",
+"Por capas estricta",
+"Híbrida"
+],
+"correct": 2,
+"ref": "§1.3, §3.2",
+"expl": "Ambos son **híbridos**: combinan un núcleo amplio con cierta modularidad y servicios en espacio de usuario."
+},
+{
+"q": "Un sistema operativo de tiempo real estricto (hard) se caracteriza por:",
+"opts": [
+"Ejecutar trabajos en serie sin interacción",
+"Garantizar tiempos de respuesta acotados, críticos si se incumplen",
+"Repartir la CPU entre muchos usuarios interactivos"
+],
+"correct": 1,
+"ref": "§1.4",
+"expl": "El RTOS **hard** garantiza plazos cuyo incumplimiento es crítico (aviónica, control industrial). El soft tolera pequeños retrasos."
+},
+{
+"q": "¿En qué año y por quién se publicó el núcleo Linux?",
+"opts": [
+"1969, por Ken Thompson",
+"1991, por Linus Torvalds",
+"1983, por Richard Stallman"
+],
+"correct": 1,
+"ref": "§1.5, §4.1",
+"expl": "Linus Torvalds publicó el **núcleo Linux en 1991**. Thompson/Ritchie crearon UNIX (1969); Stallman, el proyecto GNU (1983)."
+},
+{
+"q": "¿Cuándo nació UNIX y qué lo hizo portable?",
+"opts": [
+"1969 en Bell Labs; su reescritura en lenguaje C",
+"1991; su licencia GPL",
+"2007; su interfaz táctil"
+],
+"correct": 0,
+"ref": "§1.5, §4.1",
+"expl": "UNIX nació en **1969 (Bell Labs)**; su reescritura en **C** (1973) lo hizo portable."
+},
+{
+"q": "La interfaz de línea de comandos (CLI) frente a la gráfica (GUI):",
+"opts": [
+"Es potente, ligera y automatizable mediante scripts",
+"Es menos potente y no automatizable",
+"Solo existe en sistemas móviles"
+],
+"correct": 0,
+"ref": "§2.6",
+"expl": "La **CLI** es potente, ligera y *scriptable* (preferida en servidores). La **GUI** es más accesible para el usuario final."
+},
+{
+"q": "La diferencia esencial entre un proceso y un hilo es:",
+"opts": [
+"El hilo siempre es más lento que el proceso",
+"No hay diferencia, son sinónimos",
+"El proceso tiene espacio de memoria propio; los hilos de un proceso comparten su memoria"
+],
+"correct": 2,
+"ref": "§2.1",
+"expl": "El **proceso** tiene memoria propia y aislada; los **hilos** de un proceso comparten su memoria (cada uno con su pila). Crear un hilo es más barato."
+},
+{
+"q": "La estructura donde el SO guarda el estado, los registros y los recursos de un proceso es:",
+"opts": [
+"La tabla de páginas",
+"El PCB (Bloque de Control de Proceso)",
+"El cargador de arranque"
+],
+"correct": 1,
+"ref": "§2.1 [SILBERSCHATZ-OS]",
+"expl": "El **PCB (Process Control Block)** describe cada proceso: PID, estado, registros, info de planificación, memoria y ficheros abiertos."
+},
+{
+"q": "Cuando un proceso solicita una operación de E/S, pasa al estado:",
+"opts": [
+"Listo",
+"Bloqueado",
+"En ejecución"
+],
+"correct": 1,
+"ref": "§2.1",
+"expl": "Al esperar un evento (E/S, recurso) el proceso pasa a **bloqueado**; cuando la E/S termina vuelve a **listo**."
+},
+{
+"q": "El algoritmo de planificación que asigna a cada proceso un quantum y lo pasa al final de la cola al agotarlo es:",
+"opts": [
+"Round-Robin",
+"FCFS",
+"SJF"
+],
+"correct": 0,
+"ref": "§2.1 [SILBERSCHATZ-OS]",
+"expl": "**Round-Robin** reparte la CPU por turnos (quantum); es la base del tiempo compartido."
+},
+{
+"q": "El \"efecto convoy\" (procesos cortos esperando tras uno largo) es típico del algoritmo:",
+"opts": [
+"Round-Robin",
+"Colas multinivel",
+"FCFS (orden de llegada)"
+],
+"correct": 2,
+"ref": "§2.1",
+"expl": "**FCFS** (First Come First Served) penaliza a los procesos cortos que llegan tras uno largo: efecto convoy."
+},
+{
+"q": "La inanición (starvation) de los procesos de baja prioridad se mitiga con:",
+"opts": [
+"El efecto convoy",
+"El envejecimiento (aging)",
+"El thrashing"
+],
+"correct": 1,
+"ref": "§2.1",
+"expl": "El **envejecimiento (aging)** sube la prioridad de un proceso conforme espera, evitando la inanición."
+},
+{
+"q": "¿Cuántas condiciones de Coffman deben darse simultáneamente para que haya interbloqueo?",
+"opts": [
+"Dos",
+"Cuatro",
+"Seis"
+],
+"correct": 1,
+"ref": "§2.1 [TANENBAUM-MOS]",
+"expl": "Las **4 condiciones de Coffman**: exclusión mutua, retención y espera, no apropiación y espera circular. Romper cualquiera evita el deadlock."
+},
+{
+"q": "El algoritmo del banquero (Dijkstra) es una estrategia de:",
+"opts": [
+"Planificación de CPU",
+"Reemplazo de páginas",
+"Evitación del interbloqueo"
+],
+"correct": 2,
+"ref": "§2.1",
+"expl": "El **algoritmo del banquero** es de **evitación**: solo concede recursos si el estado resultante es seguro."
+},
+{
+"q": "La memoria virtual permite que:",
+"opts": [
+"Un proceso use solo la RAM física disponible",
+"Cada proceso disponga de un espacio lógico mayor que la RAM, con disco como respaldo",
+"Se elimine por completo el uso de disco"
+],
+"correct": 1,
+"ref": "§2.2 [SILBERSCHATZ-OS]",
+"expl": "La **memoria virtual** da a cada proceso un espacio lógico mayor que la RAM; la MMU traduce direcciones y el disco (swap) actúa de respaldo."
+},
+{
+"q": "En la paginación, las páginas y los marcos tienen:",
+"opts": [
+"Tamaño variable según la lógica del programa",
+"Tamaño siempre de 1 byte",
+"Tamaño fijo e igual"
+],
+"correct": 2,
+"ref": "§2.2",
+"expl": "En **paginación** página y marco son de **tamaño fijo** (p. ej. 4 KB), lo que elimina la fragmentación externa. La segmentación usa bloques de tamaño variable."
+},
+{
+"q": "El componente hardware que traduce direcciones lógicas a físicas es:",
+"opts": [
+"La MMU (Memory Management Unit)",
+"La ALU",
+"El spooler"
+],
+"correct": 0,
+"ref": "§2.2",
+"expl": "La **MMU** traduce en cada acceso la dirección lógica a física; la TLB cachea traducciones recientes."
+},
+{
+"q": "La hiperpaginación (thrashing) ocurre cuando:",
+"opts": [
+"Hay demasiados fallos de página por falta de RAM y el rendimiento se desploma",
+"El disco está cifrado",
+"La CPU tiene demasiados núcleos"
+],
+"correct": 0,
+"ref": "§2.2",
+"expl": "El **thrashing** es la degradación por exceso de fallos de página al faltar memoria: el sistema intercambia más de lo que ejecuta."
+},
+{
+"q": "Un fallo de página (page fault) significa que:",
+"opts": [
+"El disco está lleno",
+"La página solicitada no está en la RAM y hay que traerla de disco",
+"El proceso ha terminado"
+],
+"correct": 1,
+"ref": "§2.2",
+"expl": "El **fallo de página** indica que la página no está en RAM; el SO la trae de disco, expulsando otra si es necesario (LRU, FIFO…)."
+},
+{
+"q": "El mecanismo por el que un dispositivo avisa a la CPU al terminar una operación, evitando la espera activa, es:",
+"opts": [
+"La interrupción",
+"El polling",
+"El swapping"
+],
+"correct": 0,
+"ref": "§2.3",
+"expl": "La **interrupción** permite que el dispositivo avise a la CPU, en lugar de que esta pregunte continuamente (polling, espera activa)."
+},
+{
+"q": "El DMA (Direct Memory Access) sirve para:",
+"opts": [
+"Transferir datos entre dispositivo y memoria sin intervención continua de la CPU",
+"Cifrar el disco",
+"Planificar procesos"
+],
+"correct": 0,
+"ref": "§2.3",
+"expl": "El **DMA** transfiere bloques entre dispositivo y memoria sin que la CPU intervenga continuamente; solo se le avisa al terminar."
+},
+{
+"q": "El spooling se utiliza típicamente para:",
+"opts": [
+"Gestionar la cola de trabajos de dispositivos compartidos como la impresora",
+"Cifrar contraseñas",
+"Acelerar la CPU"
+],
+"correct": 0,
+"ref": "§2.3",
+"expl": "El **spooling** encola en disco los trabajos de dispositivos lentos y compartidos (impresoras) y los sirve en orden."
+},
+{
+"q": "El módulo de software que traduce las órdenes genéricas del SO al lenguaje de un dispositivo concreto es:",
+"opts": [
+"El planificador",
+"El intérprete de comandos",
+"El controlador (driver)"
+],
+"correct": 2,
+"ref": "§2.3",
+"expl": "El **driver (controlador)** traduce las órdenes del SO al protocolo de cada dispositivo, ofreciendo una interfaz uniforme."
+},
+{
+"q": "El principio de seguridad que recomienda conceder a cada usuario o proceso solo los permisos imprescindibles es:",
+"opts": [
+"El máximo privilegio",
+"El mínimo privilegio",
+"La espera circular"
+],
+"correct": 1,
+"ref": "§2.5 [ENS-RD311]",
+"expl": "El **mínimo privilegio** otorga solo los permisos necesarios, reduciendo el impacto de un fallo o ataque. Es base del ENS."
+},
+{
+"q": "El núcleo de Windows moderno se denomina:",
+"opts": [
+"XNU, microkernel puro",
+"Linux",
+"NT, de arquitectura híbrida"
+],
+"correct": 2,
+"ref": "§3.2 [WININTERNALS]",
+"expl": "Windows se basa en el núcleo **NT**, híbrido, con Executive, Kernel, drivers y la HAL en modo núcleo."
+},
+{
+"q": "La capa de Windows que aísla el núcleo de las particularidades del hardware es:",
+"opts": [
+"La HAL (Hardware Abstraction Layer)",
+"El Registro",
+"PowerShell"
+],
+"correct": 0,
+"ref": "§3.2",
+"expl": "La **HAL** abstrae el hardware, facilitando la portabilidad del núcleo NT."
+},
+{
+"q": "¿Qué caracteriza a PowerShell frente a las shells Unix clásicas?",
+"opts": [
+"Está orientada a objetos (pasa objetos por la tubería, no texto)",
+"Solo funciona con ratón",
+"No permite scripting"
+],
+"correct": 0,
+"ref": "§3.3 [MS-PWSH]",
+"expl": "**PowerShell** es orientada a **objetos**: los cmdlets (`Verbo-Nombre`) pasan objetos con propiedades, no cadenas de texto."
+},
+{
+"q": "El servicio de directorio que centraliza autenticación, usuarios y políticas en un dominio Windows es:",
+"opts": [
+"BitLocker",
+"Windows Defender",
+"Active Directory"
+],
+"correct": 2,
+"ref": "§3.6 [MS-AD]",
+"expl": "**Active Directory** centraliza la autenticación (Kerberos), los usuarios, los equipos y las **GPO** del dominio."
+},
+{
+"q": "Las políticas que aplican configuración y seguridad de forma uniforme a los equipos de un dominio se llaman:",
+"opts": [
+"Cmdlets",
+"GPO (políticas de grupo)",
+"Inodos"
+],
+"correct": 1,
+"ref": "§3.6",
+"expl": "Las **GPO (Group Policy Objects)** aplican configuración y seguridad de forma centralizada en un dominio Active Directory."
+},
+{
+"q": "El mecanismo de Windows que solicita confirmación para acciones con privilegios de administrador es:",
+"opts": [
+"WSUS",
+"ReFS",
+"UAC (User Account Control)"
+],
+"correct": 2,
+"ref": "§3.6",
+"expl": "El **UAC** pide confirmación para las acciones que requieren privilegios elevados, aplicando el mínimo privilegio."
+},
+{
+"q": "El cifrado de disco completo integrado en Windows es:",
+"opts": [
+"EFS",
+"BitLocker",
+"FileVault"
+],
+"correct": 1,
+"ref": "§3.6",
+"expl": "**BitLocker** cifra el disco completo (apoyado en TPM). EFS cifra ficheros sueltos; FileVault es de macOS."
+},
+{
+"q": "El sistema de ficheros nativo de Windows es:",
+"opts": [
+"ext4",
+"NTFS",
+"APFS"
+],
+"correct": 1,
+"ref": "§3.4",
+"expl": "**NTFS** (journaling, ACL, EFS) es el nativo de Windows. ReFS para resiliencia; ext4 es de Linux; APFS de Apple."
+},
+{
+"q": "La edición de Windows Server que prescinde de la GUI completa para reducir recursos y superficie de ataque es:",
+"opts": [
+"Server Core",
+"Home",
+"Enterprise"
+],
+"correct": 0,
+"ref": "§3.8",
+"expl": "**Server Core** prescinde de la GUI completa, administrándose por línea de comandos (PowerShell) y de forma remota."
+},
+{
+"q": "El protocolo de autenticación usado por Active Directory es:",
+"opts": [
+"HTTP",
+"SMTP",
+"Kerberos"
+],
+"correct": 2,
+"ref": "§3.6",
+"expl": "Active Directory autentica con **Kerberos** (tickets), el protocolo estándar de autenticación en dominios Windows."
+},
+{
+"q": "La configuración del sistema en Windows se centraliza en:",
+"opts": [
+"El Registro (base de datos jerárquica)",
+"El directorio /etc",
+"El fichero hosts"
+],
+"correct": 0,
+"ref": "§3.2",
+"expl": "El **Registro de Windows** es la base de datos jerárquica que centraliza la configuración del sistema y las aplicaciones."
+},
+{
+"q": "En cuanto a la interfaz gráfica, Windows se diferencia de Linux en que:",
+"opts": [
+"Windows no tiene interfaz gráfica",
+"La GUI de Windows es siempre opcional",
+"La GUI de Windows está integrada y no es separable del sistema"
+],
+"correct": 2,
+"ref": "§3.5, §4.5",
+"expl": "En Windows la **GUI está integrada** en el SO; en Linux es modular y opcional (un servidor puede funcionar solo con CLI)."
+},
+{
+"q": "El estándar que normaliza la API, la shell y las utilidades entre sistemas Unix es:",
+"opts": [
+"NTFS",
+"POSIX (IEEE 1003)",
+"HTTP"
+],
+"correct": 1,
+"ref": "§4.1 [POSIX]",
+"expl": "**POSIX (IEEE 1003)** garantiza la portabilidad del software entre los distintos sistemas Unix."
+},
+{
+"q": "La combinación del núcleo de Torvalds con las herramientas de Stallman se denomina:",
+"opts": [
+"Windows NT",
+"GNU/Linux",
+"Android puro"
+],
+"correct": 1,
+"ref": "§4.1",
+"expl": "**GNU/Linux**: el núcleo **Linux** (Torvalds) más las herramientas **GNU** (Stallman, GPL) forman el sistema completo. Linux, en rigor, es solo el núcleo."
+},
+{
+"q": "El componente del kernel Linux que ofrece una interfaz común a los distintos sistemas de ficheros es:",
+"opts": [
+"El VFS (Virtual File System)",
+"La HAL",
+"El planificador"
+],
+"correct": 0,
+"ref": "§4.2",
+"expl": "El **VFS** abstrae ext4, XFS, NFS… tras una interfaz única, de modo que las aplicaciones los usan igual."
+},
+{
+"q": "En Linux moderno, el proceso con PID 1 que gestiona el arranque y los servicios es:",
+"opts": [
+"bootmgr",
+"systemd",
+"explorer"
+],
+"correct": 1,
+"ref": "§4.3",
+"expl": "**systemd** es el PID 1 actual (sustituye al init System V); gestiona *units* y *targets* y se controla con `systemctl`."
+},
+{
+"q": "En Linux, los discos y particiones:",
+"opts": [
+"Reciben letras de unidad (C:, D:)",
+"No se pueden usar",
+"Se montan en directorios bajo la raíz única \"/\""
+],
+"correct": 2,
+"ref": "§4.4 [FHS]",
+"expl": "En Linux todo cuelga de la **raíz única `/`**; los discos se **montan** en directorios (no hay letras de unidad como en Windows)."
+},
+{
+"q": "Según el FHS, ¿dónde se ubican los ficheros de configuración del sistema en Linux?",
+"opts": [
+"/etc",
+"/home",
+"/dev"
+],
+"correct": 0,
+"ref": "§4.4",
+"expl": "**`/etc`** contiene la configuración del sistema. `/home` son las carpetas de usuario; `/dev`, los dispositivos."
+},
+{
+"q": "El comando que ejecuta una orden puntual con privilegios elevados de forma controlada y auditada es:",
+"opts": [
+"chmod",
+"grep",
+"sudo"
+],
+"correct": 2,
+"ref": "§4.6",
+"expl": "**`sudo`** ejecuta comandos con privilegios de root de forma controlada, en lugar de trabajar siempre como superusuario."
+},
+{
+"q": "SELinux y AppArmor son mecanismos de:",
+"opts": [
+"Control de acceso obligatorio (MAC) que refuerzan los permisos",
+"Cifrado de disco",
+"Planificación de CPU"
+],
+"correct": 0,
+"ref": "§4.6",
+"expl": "**SELinux** (Red Hat) y **AppArmor** (Debian/Ubuntu) son **MAC**: refuerzan el control de acceso por encima de los permisos discrecionales."
+},
+{
+"q": "El gestor de paquetes de las distribuciones Debian/Ubuntu es:",
+"opts": [
+"APT/dpkg",
+"DNF/RPM",
+"PowerShell"
+],
+"correct": 0,
+"ref": "§4.7",
+"expl": "**APT/dpkg** es de Debian/Ubuntu; **DNF/RPM** es de Red Hat/Fedora. Actualizan desde repositorios firmados."
+},
+{
+"q": "El software libre (licencia GPL) garantiza las libertades de:",
+"opts": [
+"Solo usar, nunca modificar",
+"Solo para empresas privadas",
+"Usar, estudiar, modificar y distribuir"
+],
+"correct": 2,
+"ref": "§4.7 [GPL]",
+"expl": "El **software libre** (GPL) garantiza usar, estudiar, modificar y distribuir; encaja con los estándares abiertos del sector público."
+},
+{
+"q": "El sistema operativo Android está basado en:",
+"opts": [
+"El kernel Linux",
+"El núcleo NT de Windows",
+"El núcleo Darwin"
+],
+"correct": 0,
+"ref": "§5.2 [AOSP]",
+"expl": "**Android** se construye sobre el **kernel Linux**; iOS, sobre Darwin/Unix."
+},
+{
+"q": "iOS se basa en el núcleo:",
+"opts": [
+"Darwin/XNU (Mach + BSD)",
+"Linux",
+"Windows NT"
+],
+"correct": 0,
+"ref": "§5.3 [APPLE-DARWIN]",
+"expl": "**iOS** se basa en **Darwin**, cuyo núcleo XNU combina el micronúcleo **Mach** con componentes **BSD**."
+},
+{
+"q": "El mecanismo por el que cada app móvil se ejecuta aislada, con acceso solo a sus datos, es:",
+"opts": [
+"El spooling",
+"El sandboxing",
+"El polling"
+],
+"correct": 1,
+"ref": "§5.1",
+"expl": "El **sandboxing** aísla cada aplicación; combinado con los **permisos por app** es la base de la seguridad móvil."
+},
+{
+"q": "En Android, desde la versión 6, los permisos sensibles (cámara, ubicación) se conceden:",
+"opts": [
+"Solo al comprar el dispositivo",
+"Nunca se piden",
+"En tiempo de ejecución, de forma revocable"
+],
+"correct": 2,
+"ref": "§5.2 [ANDROID-SEC]",
+"expl": "Desde Android 6 los permisos sensibles se conceden **en tiempo de ejecución** y son revocables por el usuario."
+},
+{
+"q": "El coprocesador aislado de iOS que custodia claves y datos biométricos es:",
+"opts": [
+"La HAL",
+"El spooler",
+"El Secure Enclave"
+],
+"correct": 2,
+"ref": "§5.3 [APPLE-PSEC]",
+"expl": "El **Secure Enclave** es un coprocesador aislado que guarda las claves y los datos biométricos (Touch ID / Face ID)."
+},
+{
+"q": "¿Cuál es una diferencia correcta entre Android e iOS?",
+"opts": [
+"Android es cerrado; iOS es de código abierto",
+"Ambos usan el mismo núcleo",
+"Android es abierto (AOSP, multifabricante); iOS es cerrado (solo hardware Apple)"
+],
+"correct": 2,
+"ref": "§5.4",
+"expl": "**Android** es abierto (AOSP) y multifabricante; **iOS** es cerrado y exclusivo del hardware de Apple."
+},
+{
+"q": "Una solución MDM (Mobile Device Management) permite:",
+"opts": [
+"Compilar el kernel",
+"Administrar centralizadamente los dispositivos: cifrado, políticas, distribución de apps y borrado remoto",
+"Sustituir a la CPU"
+],
+"correct": 1,
+"ref": "§5.4",
+"expl": "El **MDM** gestiona de forma centralizada los móviles corporativos: políticas de seguridad, apps, separación de perfiles y **borrado remoto**."
+},
+{
+"q": "El factor de diseño más diferenciador de un SO móvil frente a uno de escritorio es:",
+"opts": [
+"La gestión agresiva de la energía (batería) y de los recursos limitados",
+"La ausencia total de seguridad",
+"Que no admiten aplicaciones"
+],
+"correct": 0,
+"ref": "§5.1",
+"expl": "Los SO móviles priorizan la **gestión de energía** (batería) y operan con **recursos limitados**, además del táctil, los sensores y el sandboxing."
+}
+];
+function renderQuestions(){
+  const c=document.getElementById('test-container');
+  c.innerHTML=questions.map((q,i)=>`
+    <div class="question" data-q="${i}">
+      <div class="q-num">Pregunta ${i+1}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="q-options">${q.opts.map((o,j)=>`<div class="q-opt" data-opt="${j}" onclick="selectOption(${i},${j})"><div class="q-letter">${String.fromCharCode(65+j)}</div><div>${o}</div></div>`).join('')}</div>
+      <div class="q-answer"><strong>Correcta: ${String.fromCharCode(65+q.correct)}) ${q.opts[q.correct]}</strong><br>${q.expl}<div class="q-ref">Referencia: tema-14-contenido.md ${q.ref}</div></div>
+    </div>`).join('');
+}
+const answers={};
+function selectOption(qi,oi){answers[qi]=oi;const q=document.querySelector(`[data-q="${qi}"]`);q.querySelectorAll('.q-opt').forEach(e=>e.classList.remove('selected'));q.querySelector(`[data-opt="${oi}"]`).classList.add('selected');updateScore();}
+function correctAll(){questions.forEach((q,i)=>{const el=document.querySelector(`[data-q="${i}"]`);el.querySelectorAll('.q-opt').forEach((e,j)=>{e.classList.remove('selected','correct','wrong');if(j===q.correct)e.classList.add('correct');else if(answers[i]===j)e.classList.add('wrong');});el.querySelector('.q-answer').classList.add('show');});}
+function resetTest(){Object.keys(answers).forEach(k=>delete answers[k]);document.querySelectorAll('.q-opt').forEach(e=>e.classList.remove('selected','correct','wrong'));document.querySelectorAll('.q-answer').forEach(e=>e.classList.remove('show'));updateScore();}
+function updateScore(){const r=Object.keys(answers).length;const ok=Object.entries(answers).filter(([i,v])=>questions[i].correct===v).length;const w=r-ok;document.getElementById('s-resp').textContent=r;document.getElementById('s-correct').textContent=ok;document.getElementById('s-wrong').textContent=w;document.getElementById('s-score').textContent=Math.max(0,ok-w/3).toFixed(2);}
+function showTab(name,btn){document.querySelectorAll('.tab-content').forEach(e=>e.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(e=>e.classList.remove('active'));const t=document.getElementById('tab-'+name);if(t)t.classList.add('active');if(btn)btn.classList.add('active');try{window.scrollTo(0,0);}catch(e){}}
+function initTabs(){document.querySelectorAll('.tab-btn[data-tab]').forEach(b=>b.addEventListener('click',function(){showTab(this.dataset.tab,this);}));try{renderQuestions();}catch(e){console.error(e);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initTabs);else initTabs();
+</script>
+</body>
+</html>
