@@ -16,13 +16,13 @@
 
 Este tema incluye cuatro tipos de **cajas callout** para facilitar el estudio:
 
-> **[DATO CLAVE EXAMEN]** Información de alta densidad memorística, con alta probabilidad de aparecer en el test oficial.
+> **[DATO CLAVE]** Información de alta densidad memorística.
 
 > **[EJERCICIO RESUELTO]** Problema + solución paso a paso (planificación, memoria, comandos).
 
-> **[EJEMPLO AYTO MADRID]** Aplicación real de la teoría al entorno municipal (parque informático, sede electrónica, puestos de usuario, servidores).
+> **[EJEMPLO DE APLICACIÓN EN EL AYTO]** Aplicación real de la teoría al entorno municipal (parque informático, sede electrónica, puestos de usuario, servidores).
 
-> **[REFERENCIA CRUZADA]** Enlace conceptual a otros temas del temario oficial.
+> **[RELACIÓN CON OTROS TEMAS]** Enlace conceptual a otros temas del temario oficial.
 
 Los comandos y términos técnicos se mantienen en su nomenclatura original (kernel, shell, syscall, PowerShell…). Las fuentes se referencian con etiquetas breves tipo `[SILBERSCHATZ-OS, cap. 3]` — el registro completo está en `tema-14-fuentes.md`.
 
@@ -47,15 +47,15 @@ Funciones principales del SO:
 - **Interfaz de usuario**: ofrecer una línea de comandos (CLI) o un entorno gráfico (GUI).
 - **Gestión de la comunicación y la red**: ofrecer servicios de red y comunicación entre procesos.
 
-> **[DATO CLAVE EXAMEN]** El SO es **máquina extendida** (oculta el hardware, lo hace fácil de usar) y **gestor de recursos** (reparte CPU, memoria y dispositivos). Se sitúa entre las aplicaciones y el hardware.
+> **[DATO CLAVE]** El SO es **máquina extendida** (oculta el hardware, lo hace fácil de usar) y **gestor de recursos** (reparte CPU, memoria y dispositivos). Se sitúa entre las aplicaciones y el hardware.
 
 **Modo núcleo y modo usuario.** El procesador distingue dos niveles de privilegio. En **modo núcleo (kernel)** se ejecuta el SO con acceso total al hardware y a todas las instrucciones. En **modo usuario**, restringido, se ejecutan las aplicaciones, que no pueden ejecutar instrucciones privilegiadas ni acceder directamente al hardware. Cuando una aplicación necesita un servicio del SO (leer un fichero, reservar memoria, crear un proceso) realiza una **llamada al sistema (system call o syscall)**, que provoca un cambio **controlado** a modo núcleo a través de una interrupción software (trap). Al terminar el servicio, el control vuelve a modo usuario. [STALLINGS-OS]
 
 Este aislamiento es la base de la **protección**: una aplicación defectuosa o maliciosa no puede acceder directamente al hardware ni a la memoria de otro proceso ni del propio núcleo. El conjunto de syscalls forma la **API del sistema** (en POSIX: `open`, `read`, `write`, `fork`, `exec`…; en Windows, la Win32/Native API).
 
-> **[DATO CLAVE EXAMEN]** La **llamada al sistema (syscall)** es el único mecanismo por el que una aplicación (modo usuario) solicita un servicio al núcleo (modo núcleo). El cambio de modo lo provoca un *trap* (interrupción software), no la propia aplicación directamente.
+> **[DATO CLAVE]** La **llamada al sistema (syscall)** es el único mecanismo por el que una aplicación (modo usuario) solicita un servicio al núcleo (modo núcleo). El cambio de modo lo provoca un *trap* (interrupción software), no la propia aplicación directamente.
 
-> **[REFERENCIA CRUZADA]** El modo de funcionamiento del procesador, los niveles de privilegio y los registros que los soportan se tratan en el Tema 11 (Arquitectura de ordenadores; componentes internos). La administración y el mantenimiento del SO ya instalado, en el Tema 27.
+> **[RELACIÓN CON OTROS TEMAS]** El modo de funcionamiento del procesador, los niveles de privilegio y los registros que los soportan se tratan en el Tema 11 (Arquitectura de ordenadores; componentes internos). La administración y el mantenimiento del SO ya instalado, en el Tema 27.
 
 ### 1.2. Características
 
@@ -64,7 +64,7 @@ Este aislamiento es la base de la **protección**: una aplicación defectuosa o 
 - **Multiproceso (multiprocesamiento)**: el SO aprovecha **varias CPU o núcleos físicos** para ejecutar procesos realmente **en paralelo** (SMP, multiprocesamiento simétrico).
 - **Multihilo (multithreading)**: un mismo proceso ejecuta varios **hilos** concurrentes que comparten su memoria, lo que permite, por ejemplo, que una aplicación responda a la interfaz mientras calcula en segundo plano.
 
-> **[DATO CLAVE EXAMEN]** No confundir: **multitarea** (varios procesos alternándose, aunque haya 1 sola CPU), **multiproceso** (varias CPU/núcleos físicos ejecutando en paralelo) y **multihilo** (varios hilos dentro de un mismo proceso compartiendo memoria). **Apropiativa** = el SO retira la CPU; **cooperativa** = el proceso la cede.
+> **[DATO CLAVE]** No confundir: **multitarea** (varios procesos alternándose, aunque haya 1 sola CPU), **multiproceso** (varias CPU/núcleos físicos ejecutando en paralelo) y **multihilo** (varios hilos dentro de un mismo proceso compartiendo memoria). **Apropiativa** = el SO retira la CPU; **cooperativa** = el proceso la cede.
 
 ### 1.3. Arquitecturas del sistema operativo
 
@@ -76,7 +76,7 @@ La organización interna del núcleo admite varios modelos [TANENBAUM-MOS, cap. 
 - **Por capas**: el SO se estructura en niveles, cada uno apoyado solo en el inferior (modelo clásico THE de Dijkstra). Facilita el diseño, pero la rigidez de las capas penaliza el rendimiento.
 - **Exokernel / máquinas virtuales**: enfoques que exponen el hardware de forma más directa o que ejecutan varios SO sobre un **hipervisor** (base de la virtualización).
 
-> **[DATO CLAVE EXAMEN]** **Monolítico** (todo en el núcleo: Linux) vs **microkernel** (núcleo mínimo, servicios en modo usuario por mensajes: MINIX, QNX) vs **híbrido** (Windows NT, macOS). El microkernel es más robusto/seguro pero más lento por el paso de mensajes; el monolítico es más rápido pero menos aislado.
+> **[DATO CLAVE]** **Monolítico** (todo en el núcleo: Linux) vs **microkernel** (núcleo mínimo, servicios en modo usuario por mensajes: MINIX, QNX) vs **híbrido** (Windows NT, macOS). El microkernel es más robusto/seguro pero más lento por el paso de mensajes; el monolítico es más rápido pero menos aislado.
 
 ### 1.4. Tipologías de sistemas operativos
 
@@ -95,7 +95,7 @@ Según el tipo de procesamiento y uso [STALLINGS-OS]:
 - **4.ª generación (1980-…)**: ordenadores personales; SO con **interfaz gráfica** (MS-DOS 1981, Apple Macintosh 1984, Windows). Aparece **Linux** (1991, Linus Torvalds).
 - **Actualidad**: SO **móviles** (iOS 2007, Android 2008), **virtualización**, **contenedores** (Docker, Kubernetes) y **computación en la nube**.
 
-> **[REFERENCIA CRUZADA]** La virtualización de sistemas y de puestos de usuario se desarrolla en el Tema 28; los paradigmas de computación distribuida y los servicios en la nube (IaaS/PaaS/SaaS), en el Tema 31.
+> **[RELACIÓN CON OTROS TEMAS]** La virtualización de sistemas y de puestos de usuario se desarrolla en el Tema 28; los paradigmas de computación distribuida y los servicios en la nube (IaaS/PaaS/SaaS), en el Tema 31.
 
 ---
 
@@ -107,7 +107,7 @@ Un **proceso** es un **programa en ejecución**, con su propio espacio de memori
 
 Un **hilo (thread)** es un flujo de ejecución **dentro** de un proceso. Los hilos de un mismo proceso **comparten** su memoria y recursos, pero cada uno tiene su **propia pila y su contador de programa**. Crear un hilo es mucho más ligero que crear un proceso, y la comunicación entre hilos es inmediata (memoria compartida).
 
-> **[DATO CLAVE EXAMEN]** **Proceso** = programa en ejecución con espacio de memoria propio y aislado, descrito por su **PCB**. **Hilo** = flujo dentro de un proceso que comparte su memoria. Crear/cambiar un hilo es más barato que crear/cambiar un proceso.
+> **[DATO CLAVE]** **Proceso** = programa en ejecución con espacio de memoria propio y aislado, descrito por su **PCB**. **Hilo** = flujo dentro de un proceso que comparte su memoria. Crear/cambiar un hilo es más barato que crear/cambiar un proceso.
 
 **Estados de un proceso** [SILBERSCHATZ-OS, cap. 3]:
 - **Nuevo**: se está creando.
@@ -143,7 +143,7 @@ Conviene distinguir **tres niveles de planificador**: el **planificador a largo 
 
 **Interbloqueo (deadlock).** Situación en la que un conjunto de procesos queda bloqueado **indefinidamente**, cada uno esperando un recurso que retiene otro del conjunto. Requiere las **cuatro condiciones de Coffman** simultáneamente: **exclusión mutua**, **retención y espera** (hold and wait), **no apropiación** y **espera circular**. Estrategias: **prevención** (negar alguna condición), **evitación** (algoritmo del banquero de Dijkstra, que solo concede recursos si el estado resultante es seguro), **detección y recuperación**, o **ignorarlo** (algoritmo del avestruz) y reiniciar, opción habitual en SO de propósito general. [TANENBAUM-MOS, cap. 6]
 
-> **[DATO CLAVE EXAMEN]** Las **4 condiciones de Coffman** del interbloqueo: exclusión mutua, retención y espera, no apropiación y espera circular. **Romper cualquiera** de ellas evita el deadlock. El **algoritmo del banquero** (Dijkstra) es de **evitación**. No confundir interbloqueo (deadlock) con inanición (starvation, esperar indefinidamente por baja prioridad).
+> **[DATO CLAVE]** Las **4 condiciones de Coffman** del interbloqueo: exclusión mutua, retención y espera, no apropiación y espera circular. **Romper cualquiera** de ellas evita el deadlock. El **algoritmo del banquero** (Dijkstra) es de **evitación**. No confundir interbloqueo (deadlock) con inanición (starvation, esperar indefinidamente por baja prioridad).
 
 ### 2.2. Gestor de memoria
 
@@ -158,7 +158,7 @@ Dos técnicas de organización del espacio:
 
 Cuando se accede a una página que no está en RAM se produce un **fallo de página (page fault)**: el SO la trae de disco y, si no hay marcos libres, elige una **víctima** a expulsar con un algoritmo de **reemplazo**: **óptimo** (teórico), **LRU (Least Recently Used)**, **FIFO** (sufre la anomalía de Belady) o aproximaciones (segunda oportunidad/reloj). Un exceso de fallos por falta de RAM provoca **hiperpaginación (thrashing)**: el sistema pasa más tiempo intercambiando páginas que ejecutando, y el rendimiento se desploma; se controla con el modelo del **conjunto de trabajo (working set)**.
 
-> **[DATO CLAVE EXAMEN]** **Memoria virtual** = espacio lógico mayor que la RAM, con la **MMU** traduciendo direcciones y el disco (swap) como respaldo. **Paginación** = bloques de **tamaño fijo** (página↔marco), sin fragmentación externa; **segmentación** = bloques de **tamaño variable** según la lógica del programa. **Fallo de página** = la página solicitada no está en RAM. **Thrashing** = degradación por exceso de fallos al faltar memoria.
+> **[DATO CLAVE]** **Memoria virtual** = espacio lógico mayor que la RAM, con la **MMU** traduciendo direcciones y el disco (swap) como respaldo. **Paginación** = bloques de **tamaño fijo** (página↔marco), sin fragmentación externa; **segmentación** = bloques de **tamaño variable** según la lógica del programa. **Fallo de página** = la página solicitada no está en RAM. **Thrashing** = degradación por exceso de fallos al faltar memoria.
 
 > **[EJERCICIO RESUELTO]** Con páginas de **4 KB** (4.096 bytes), la dirección lógica se divide en **número de página** (bits altos) y **desplazamiento** (12 bits bajos, porque 2¹² = 4.096). Para la dirección lógica 9.000: página = 9.000 / 4.096 = **2**, desplazamiento = 9.000 mod 4.096 = **808**. Si la tabla de páginas indica que la página 2 está en el marco 5, la dirección física es 5 × 4.096 + 808 = **21.288**. La MMU hace este cálculo en cada acceso, acelerado por la TLB.
 
@@ -171,7 +171,7 @@ Cuando se accede a una página que no está en RAM se produce un **fallo de pág
 | Visión del programador | Lineal, transparente | Lógica (código, datos, pila) |
 | Traducción | Nº página + desplazamiento | Nº segmento + desplazamiento (con base y límite) |
 
-> **[REFERENCIA CRUZADA]** La jerarquía de memoria física (registros, caché, RAM, ROM) sobre la que se apoya esta gestión, y la propia MMU, se introducen en el Tema 11.
+> **[RELACIÓN CON OTROS TEMAS]** La jerarquía de memoria física (registros, caché, RAM, ROM) sobre la que se apoya esta gestión, y la propia MMU, se introducen en el Tema 11.
 
 ### 2.3. Gestor de entrada/salida y recursos hardware
 
@@ -187,7 +187,7 @@ Mecanismos clave:
 
 El SO organiza la información persistente en **ficheros** y **directorios** sobre el almacenamiento, gestionando la asignación de espacio, los metadatos, el montaje de volúmenes y los permisos. Es uno de los componentes esenciales del SO, pero se desarrolla en profundidad en otro tema.
 
-> **[REFERENCIA CRUZADA]** La organización de ficheros, los sistemas de ficheros (FAT, NTFS, ext4…), los métodos de asignación (contigua, enlazada, indexada con inodos) y los esquemas de permisos se desarrollan en el Tema 13 (Organización de ficheros; seguridad de la información).
+> **[RELACIÓN CON OTROS TEMAS]** La organización de ficheros, los sistemas de ficheros (FAT, NTFS, ext4…), los métodos de asignación (contigua, enlazada, indexada con inodos) y los esquemas de permisos se desarrollan en el Tema 13 (Organización de ficheros; seguridad de la información).
 
 ### 2.5. Seguridad y actualizaciones
 
@@ -200,7 +200,7 @@ El SO es responsable de la **protección** (mecanismos internos: aislamiento de 
 
 En el sector público, el **Esquema Nacional de Seguridad** y las **guías CCN-STIC** del Centro Criptológico Nacional definen el **bastionado (hardening)** obligatorio de los sistemas operativos. [ENS-RD311][CCN-STIC]
 
-> **[REFERENCIA CRUZADA]** Los conceptos de seguridad de los sistemas de información (amenazas, criptografía, firma digital) se desarrollan en el Tema 32; la administración, actualización y mantenimiento del SO ya en explotación, en el Tema 27.
+> **[RELACIÓN CON OTROS TEMAS]** Los conceptos de seguridad de los sistemas de información (amenazas, criptografía, firma digital) se desarrollan en el Tema 32; la administración, actualización y mantenimiento del SO ya en explotación, en el Tema 27.
 
 ### 2.6. Interfaz de usuario
 
@@ -208,7 +208,7 @@ El SO ofrece dos formas de interacción:
 - **CLI (Command Line Interface)**: intérprete de comandos (**shell**). Potente, automatizable mediante *scripts*, ligera y reproducible; preferida en servidores y administración. Ejemplos: **Bash** (Linux), **PowerShell** (Windows).
 - **GUI (Graphical User Interface)**: entorno gráfico con ventanas, iconos, menús y puntero (paradigma WIMP). Más accesible e intuitiva para el usuario final.
 
-> **[DATO CLAVE EXAMEN]** **CLI** (línea de comandos: potente, scriptable, ligera, servidores) vs **GUI** (gráfica: accesible, usuario final). La **shell** es el intérprete de comandos: **Bash** en Linux, **PowerShell** (orientada a objetos) en Windows.
+> **[DATO CLAVE]** **CLI** (línea de comandos: potente, scriptable, ligera, servidores) vs **GUI** (gráfica: accesible, usuario final). La **shell** es el intérprete de comandos: **Bash** en Linux, **PowerShell** (orientada a objetos) en Windows.
 
 ---
 
@@ -222,7 +222,7 @@ Microsoft Windows pasó de ser un **entorno gráfico sobre MS-DOS** (Windows 1.0
 
 Windows moderno se basa en el núcleo **NT**, de arquitectura **híbrida**: un núcleo amplio por rendimiento, pero con servicios modulares. Distingue **modo núcleo** —que contiene el **Executive** (gestores de procesos, memoria, E/S, seguridad), el **Kernel** (planificación y sincronización de bajo nivel), los **drivers** y la **HAL**— y **modo usuario** —procesos del sistema, subsistemas de entorno (Win32), servicios y aplicaciones—. La **HAL (Hardware Abstraction Layer)** aísla el núcleo de las particularidades del hardware concreto, lo que facilita la portabilidad entre plataformas. La configuración del sistema se centraliza en el **Registro de Windows** (base de datos jerárquica). [WININTERNALS]
 
-> **[DATO CLAVE EXAMEN]** El núcleo de Windows (**NT**) es **híbrido**; separa modo núcleo (Executive, Kernel, HAL, drivers) y modo usuario (subsistemas, servicios, apps). La **HAL** abstrae el hardware. La configuración vive en el **Registro**. No es un microkernel puro ni un monolítico puro.
+> **[DATO CLAVE]** El núcleo de Windows (**NT**) es **híbrido**; separa modo núcleo (Executive, Kernel, HAL, drivers) y modo usuario (subsistemas, servicios, apps). La **HAL** abstrae el hardware. La configuración vive en el **Registro**. No es un microkernel puro ni un monolítico puro.
 
 ### 3.3. PowerShell y línea de comandos
 
@@ -232,7 +232,7 @@ Windows ofrece la consola clásica (`cmd`) y, sobre todo, **PowerShell**: una sh
 
 El sistema de ficheros nativo es **NTFS** (journaling, ACL granulares, compresión, cifrado **EFS**, cuotas, enlaces, instantáneas). Para escenarios de gran volumen y resiliencia existe **ReFS (Resilient File System)**, con integridad por checksums. **FAT32/exFAT** se reservan para compatibilidad y soportes extraíbles. [MS-NTFS]
 
-> **[REFERENCIA CRUZADA]** El detalle interno de NTFS, ext4 y demás sistemas de ficheros, el journaling y los permisos/ACL se desarrolla en el Tema 13.
+> **[RELACIÓN CON OTROS TEMAS]** El detalle interno de NTFS, ext4 y demás sistemas de ficheros, el journaling y los permisos/ACL se desarrolla en el Tema 13.
 
 ### 3.5. Interfaz gráfica
 
@@ -246,13 +246,13 @@ Windows **integra de forma nativa** su entorno gráfico (escritorio, menú Inici
 - **Windows Update**: distribución de parches; en entornos corporativos se centraliza con **WSUS** o **Microsoft Intune**.
 - **Active Directory (AD)**: servicio de **directorio** que centraliza, en un **dominio**, la autenticación (protocolo **Kerberos**), los usuarios, los equipos y las **políticas de grupo (GPO)** que aplican configuración y seguridad de forma uniforme a miles de puestos. [MS-AD][MS-WINSEC]
 
-> **[EJEMPLO AYTO MADRID]** El parque de puestos de trabajo del Ayuntamiento se administra típicamente con un **dominio Active Directory**: la autenticación de cada empleado, los permisos sobre las carpetas compartidas y la configuración de seguridad (bloqueo de pantalla, cifrado BitLocker, ventana de actualizaciones, restricción de software) se aplican de forma centralizada mediante **GPO**, siguiendo las guías **CCN-STIC** de bastionado.
+> **[EJEMPLO DE APLICACIÓN EN EL AYTO]** El parque de puestos de trabajo del Ayuntamiento se administra típicamente con un **dominio Active Directory**: la autenticación de cada empleado, los permisos sobre las carpetas compartidas y la configuración de seguridad (bloqueo de pantalla, cifrado BitLocker, ventana de actualizaciones, restricción de software) se aplican de forma centralizada mediante **GPO**, siguiendo las guías **CCN-STIC** de bastionado.
 
 ### 3.7. Procesos, servicios y arranque
 
 Windows ejecuta **procesos** (`.exe`) y, en segundo plano, **servicios** (procesos sin interfaz que arrancan con el sistema: spooler de impresión, actualizaciones, etc.), gestionados por el **Administrador de Control de Servicios**. El arranque moderno parte de **UEFI** → cargador `bootmgr`/`winload` → núcleo NT → sesión de usuario. Herramientas de administración: Administrador de tareas, `services.msc`, el **Registro** (`regedit`) y el **Visor de eventos** para la auditoría.
 
-> **[REFERENCIA CRUZADA]** El firmware **UEFI** y el arranque seguro (Secure Boot) sobre el que se apoya este proceso se tratan en el Tema 11.
+> **[RELACIÓN CON OTROS TEMAS]** El firmware **UEFI** y el arranque seguro (Secure Boot) sobre el que se apoya este proceso se tratan en el Tema 11.
 
 ### 3.8. Ediciones y distribución
 
@@ -268,13 +268,13 @@ Windows se ofrece en **ediciones** según el uso: **Home, Pro y Enterprise** (cl
 
 **GNU y Linux.** En 1983, Richard Stallman inicia el proyecto **GNU** ("GNU's Not Unix"), un sistema Unix **libre** con la licencia **GPL**, del que solo faltaba un núcleo maduro. En **1991, Linus Torvalds** publica el **núcleo Linux**. La combinación del núcleo Linux con las herramientas GNU dio lugar a **GNU/Linux**, un sistema operativo libre y completo. [LOVE-LKD][GPL]
 
-> **[DATO CLAVE EXAMEN]** **UNIX**: 1969, Bell Labs (Thompson y Ritchie), reescrito en **C** en 1973 (lo hizo portable). **POSIX**: norma **IEEE 1003** de portabilidad entre sistemas Unix. **Linux**: Linus Torvalds publica el **núcleo** en **1991**; combinado con las herramientas **GNU** (Stallman, licencia GPL) forma **GNU/Linux**. Linux, en rigor, es solo el **núcleo**.
+> **[DATO CLAVE]** **UNIX**: 1969, Bell Labs (Thompson y Ritchie), reescrito en **C** en 1973 (lo hizo portable). **POSIX**: norma **IEEE 1003** de portabilidad entre sistemas Unix. **Linux**: Linus Torvalds publica el **núcleo** en **1991**; combinado con las herramientas **GNU** (Stallman, licencia GPL) forma **GNU/Linux**. Linux, en rigor, es solo el **núcleo**.
 
 ### 4.2. El kernel Linux
 
 El núcleo de Linux es **monolítico pero modular**: todos los servicios principales (procesos, memoria, red, sistemas de ficheros) se ejecutan en modo núcleo por rendimiento, pero pueden cargarse y descargarse **módulos** en caliente (drivers, sistemas de ficheros) sin reiniciar. Una pieza clave es el **VFS (Virtual File System)**, que ofrece una **interfaz común** a los muy distintos sistemas de ficheros (ext4, XFS, Btrfs, NFS), de modo que las aplicaciones los usan de forma uniforme. El arranque y la gestión de servicios modernos se apoyan en **systemd** (el `init` actual de la mayoría de distribuciones). [LOVE-LKD][KERNEL-DOC]
 
-> **[DATO CLAVE EXAMEN]** El kernel Linux es **monolítico modular**: núcleo único en modo privilegiado, con **módulos cargables en caliente**. El **VFS** ofrece una interfaz única para ext4, XFS, etc. El gestor de arranque y servicios habitual es **systemd**.
+> **[DATO CLAVE]** El kernel Linux es **monolítico modular**: núcleo único en modo privilegiado, con **módulos cargables en caliente**. El **VFS** ofrece una interfaz única para ext4, XFS, etc. El gestor de arranque y servicios habitual es **systemd**.
 
 ### 4.3. La shell y la línea de comandos
 
@@ -286,14 +286,14 @@ Comandos habituales de administración: `ls`, `cd`, `cp`, `mv`, `rm` (ficheros);
 
 **Arranque y servicios con systemd.** El primer proceso del sistema (PID 1) es **systemd**, que sustituyó al `init` tradicional de System V (con sus *runlevels* 0-6). systemd gestiona los servicios como **units** y agrupa estados en **targets** (p. ej. `multi-user.target` ≈ modo consola multiusuario, `graphical.target` ≈ con entorno gráfico). Se administra con `systemctl start/stop/enable/status <servicio>` y los registros con `journalctl`.
 
-> **[DATO CLAVE EXAMEN]** En Linux moderno el proceso **PID 1** es **systemd** (sustituye al `init` System V y sus *runlevels*). Gestiona servicios (*units*) y estados del sistema (*targets*); se controla con `systemctl`. La shell sigue la filosofía "todo es un fichero" y compone programas con tuberías.
+> **[DATO CLAVE]** En Linux moderno el proceso **PID 1** es **systemd** (sustituye al `init` System V y sus *runlevels*). Gestiona servicios (*units*) y estados del sistema (*targets*); se controla con `systemctl`. La shell sigue la filosofía "todo es un fichero" y compone programas con tuberías.
 
 ### 4.4. Sistemas de ficheros y jerarquía (FHS)
 
 Linux usa principalmente **ext4** (con journaling), y también **XFS** (alto rendimiento en servidores) y **Btrfs/ZFS** (copy-on-write, snapshots, checksums). La organización de directorios sigue el **FHS (Filesystem Hierarchy Standard)**, con una **raíz única `/`** de la que cuelga todo (no hay letras de unidad: los discos se **montan** en directorios):
 - `/` raíz · `/bin`, `/usr/bin` binarios · `/etc` configuración · `/home` carpetas de usuarios · `/var` datos variables (logs, colas) · `/tmp` temporales · `/dev` dispositivos · `/proc` y `/sys` información del kernel en tiempo real · `/mnt`, `/media` puntos de montaje · `/boot` arranque. [FHS]
 
-> **[DATO CLAVE EXAMEN]** En Linux todo cuelga de una **raíz única `/`** (sin letras de unidad C:, D:…); los discos y particiones se **montan** en directorios. El **FHS** estandariza la jerarquía: `/etc` (configuración), `/home` (usuarios), `/var` (logs y datos variables), `/bin` (binarios), `/dev` (dispositivos), `/proc` (kernel).
+> **[DATO CLAVE]** En Linux todo cuelga de una **raíz única `/`** (sin letras de unidad C:, D:…); los discos y particiones se **montan** en directorios. El **FHS** estandariza la jerarquía: `/etc` (configuración), `/home` (usuarios), `/var` (logs y datos variables), `/bin` (binarios), `/dev` (dispositivos), `/proc` (kernel).
 
 ### 4.5. Interfaces gráficas
 
@@ -306,13 +306,13 @@ A diferencia de Windows, la GUI de Linux es **modular y opcional**: se compone d
 - **MAC (Control de Acceso Obligatorio)**: **SELinux** (Red Hat) y **AppArmor** (Debian/Ubuntu) refuerzan el control de acceso por encima de los permisos discrecionales.
 - **Gestores de paquetes**: actualizan el sistema desde **repositorios firmados**: **APT/dpkg** (Debian/Ubuntu) y **DNF/RPM** (Red Hat/Fedora). Centralizan la instalación y el parcheado.
 
-> **[REFERENCIA CRUZADA]** El detalle del esquema de permisos POSIX (`rwx`, notación octal, bits setuid/setgid/sticky) y las ACL se desarrolla en el Tema 13 (seguridad de la información).
+> **[RELACIÓN CON OTROS TEMAS]** El detalle del esquema de permisos POSIX (`rwx`, notación octal, bits setuid/setgid/sticky) y las ACL se desarrolla en el Tema 13 (seguridad de la información).
 
 ### 4.7. Distribuciones y software libre
 
 Una **distribución** empaqueta el kernel Linux, las herramientas GNU, un gestor de paquetes, un instalador y software seleccionado, con su propia política de versiones y soporte. Familias principales: **Debian** (y su derivada **Ubuntu**, con APT), **Red Hat/RHEL** (y **Fedora/Rocky/Alma**, con RPM/DNF), **SUSE** y **Arch**. El **software libre** (GPL y licencias afines) garantiza las cuatro libertades —usar, estudiar, modificar y distribuir— y encaja con el principio de **estándares abiertos** y reutilización del sector público. [GPL][ENI-RD4-2010]
 
-> **[EJEMPLO AYTO MADRID]** En los servidores de la Administración es habitual emplear distribuciones **Linux empresariales** (Debian, Ubuntu Server, RHEL) por su estabilidad, seguridad, ausencia de coste de licencia y alineamiento con la política de **fuentes abiertas** del sector público. Conviven con servidores Windows según la aplicación y el proveedor del software.
+> **[EJEMPLO DE APLICACIÓN EN EL AYTO]** En los servidores de la Administración es habitual emplear distribuciones **Linux empresariales** (Debian, Ubuntu Server, RHEL) por su estabilidad, seguridad, ausencia de coste de licencia y alineamiento con la política de **fuentes abiertas** del sector público. Conviven con servidores Windows según la aplicación y el proveedor del software.
 
 ---
 
@@ -327,7 +327,7 @@ Los SO móviles se diseñan bajo restricciones específicas frente a los de escr
 - **Conectividad** permanente (datos móviles, Wi-Fi, Bluetooth) y modelo centralizado de **tienda de aplicaciones (app store)**.
 - **Seguridad por aislamiento (sandboxing)**: cada aplicación se ejecuta **aislada**, con acceso solo a sus propios datos y a los **permisos** que el usuario le concede explícitamente.
 
-> **[DATO CLAVE EXAMEN]** Los dos grandes SO móviles: **Android** (Google, basado en el **kernel Linux**) e **iOS** (Apple, basado en **Darwin/Unix-BSD**). Ambos aíslan cada app en un **sandbox** y aplican **permisos por aplicación**; priorizan la **energía** y operan con recursos limitados.
+> **[DATO CLAVE]** Los dos grandes SO móviles: **Android** (Google, basado en el **kernel Linux**) e **iOS** (Apple, basado en **Darwin/Unix-BSD**). Ambos aíslan cada app en un **sandbox** y aplican **permisos por aplicación**; priorizan la **energía** y operan con recursos limitados.
 
 ### 5.2. Android
 
@@ -337,7 +337,7 @@ Los SO móviles se diseñan bajo restricciones específicas frente a los de escr
 
 **iOS** (Apple, 2007) se basa en **Darwin**, el núcleo Unix de Apple, cuyo corazón es **XNU** (híbrido: micronúcleo **Mach** + componentes **BSD**), compartido con macOS. Es un sistema **cerrado/propietario**, con control estricto del hardware y de la única vía de instalación, el **App Store**. Su seguridad se apoya en el **sandboxing** de cada app, el **cifrado** del dispositivo por defecto, el **arranque seguro** encadenado y el **Secure Enclave**, un coprocesador aislado que custodia las claves y los datos biométricos (Touch ID / Face ID). [APPLE-PSEC][APPLE-DARWIN]
 
-> **[DATO CLAVE EXAMEN]** **Android**: kernel **Linux**, abierto (AOSP), cada app con **UID** propio en sandbox, permisos **en tiempo de ejecución**, MAC con **SELinux**. **iOS**: núcleo **Darwin/XNU** (Mach + BSD), **cerrado/propietario**, sandboxing, **Secure Enclave** para credenciales y biometría. Ambos derivan de Unix por vías distintas.
+> **[DATO CLAVE]** **Android**: kernel **Linux**, abierto (AOSP), cada app con **UID** propio en sandbox, permisos **en tiempo de ejecución**, MAC con **SELinux**. **iOS**: núcleo **Darwin/XNU** (Mach + BSD), **cerrado/propietario**, sandboxing, **Secure Enclave** para credenciales y biometría. Ambos derivan de Unix por vías distintas.
 
 ### 5.4. Comparativa y gestión de dispositivos móviles (MDM)
 
@@ -351,7 +351,7 @@ Los SO móviles se diseñan bajo restricciones específicas frente a los de escr
 
 En el entorno corporativo, los móviles y tabletas se administran de forma centralizada con soluciones **MDM (Mobile Device Management)** / EMM: inscripción de dispositivos, aplicación de políticas de seguridad (cifrado obligatorio, PIN, restricciones), distribución de aplicaciones, separación del **perfil corporativo** del personal y **borrado remoto**.
 
-> **[EJEMPLO AYTO MADRID]** Los dispositivos móviles corporativos del Ayuntamiento (tabletas de inspección de la vía pública, móviles de servicios) se gestionan con una plataforma **MDM**: permite forzar el cifrado y el bloqueo, distribuir y actualizar las apps municipales, separar lo corporativo de lo personal y **borrar remotamente** un terminal perdido o robado para proteger los datos, en cumplimiento del ENS y de la normativa de protección de datos.
+> **[EJEMPLO DE APLICACIÓN EN EL AYTO]** Los dispositivos móviles corporativos del Ayuntamiento (tabletas de inspección de la vía pública, móviles de servicios) se gestionan con una plataforma **MDM**: permite forzar el cifrado y el bloqueo, distribuir y actualizar las apps municipales, separar lo corporativo de lo personal y **borrar remotamente** un terminal perdido o robado para proteger los datos, en cumplimiento del ENS y de la normativa de protección de datos.
 
 ---
 
